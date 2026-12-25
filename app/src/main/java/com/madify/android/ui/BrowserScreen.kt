@@ -3,6 +3,7 @@ package com.madify.android.ui
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -426,6 +427,7 @@ fun BrowserScreen(vm: MadifyViewModel) {
     }
 }
 
+@Composable
 fun WebViewHost(tab: BrowserTab, vm: MadifyViewModel) {
     AndroidView(
         modifier = Modifier.fillMaxSize(),

@@ -67,10 +67,6 @@ class MadifyWebViewClient(
         }
     }
 
-    override fun onGeolocationPermissionsShowPrompt(origin: String?, callback: android.webkit.GeolocationPermissions.Callback?) {
-        callback?.invoke(origin, false, false)
-    }
-
     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
         // The tab falls asleep instead of taking the whole browser down.
         tab.isAsleep = true

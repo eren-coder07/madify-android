@@ -1,8 +1,8 @@
 package com.madify.android.core
 
+import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
-import android.os.ActivityManager
 import android.view.View
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -11,7 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.madify.android.browser.BrowserTab
 import com.madify.android.browser.MadifyWebViewClient
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SharingStarted
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -25,6 +25,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -61,6 +62,7 @@ fun SettingsScreen(vm: MadifyViewModel) {
     val settings by vm.settings.collectAsState()
     val context = LocalContext.current
     var clearWhat by remember { mutableStateOf<String?>(null) }
+    val offLabel = context.getString(R.string.settings_memory_off)
 
     val wallpaperPicker = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
@@ -180,7 +182,7 @@ fun SettingsScreen(vm: MadifyViewModel) {
             value = settings.memoryLimitMb.toFloat(),
             range = 0f..4096f,
             display = {
-                if (it < 512) stringResource(R.string.settings_memory_off)
+                if (it < 512) offLabel
                 else it.toInt().toString() + " MB"
             },
             onChange = { vm.setSettingInt("memory_limit", it.toInt()) }
@@ -300,7 +302,7 @@ fun SettingsScreen(vm: MadifyViewModel) {
             title = stringResource(R.string.settings_ember_minutes),
             value = settings.emberMinutes.toFloat(),
             range = 5f..60f,
-            display = { stringResource(R.string.settings_min, it.toInt()) },
+            display = { context.getString(R.string.settings_min, it.toInt()) },
             onChange = { vm.setSettingInt("ember_minutes", it.toInt()) }
         )
         SwitchRow(stringResource(R.string.settings_update_check), settings.updateCheck) {
