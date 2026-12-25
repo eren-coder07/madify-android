@@ -2,11 +2,11 @@
 
 <h1 align="center">Madify for Android</h1>
 
-<p align="center"><b>A lightweight web browser for Android, written in pure Rust.</b></p>
+<p align="center"><b>A Brave-style browser in pure Rust — 1.66 MB, zero Kotlin.</b></p>
 
 <p align="center">
   <a href="https://github.com/eren-coder07/madify-android/releases/latest"><img src="https://img.shields.io/github/v/release/eren-coder07/madify-android?color=e02a55&label=version" alt="Latest version"></a>
-  <img src="https://img.shields.io/badge/APK-1.04%20MB%20universal-ffa63a" alt="APK size: 1.04 MB universal">
+  <img src="https://img.shields.io/badge/APK-1.66%20MB%20universal-ffa63a" alt="APK size: 1.66 MB universal">
   <img src="https://img.shields.io/badge/ABIs-32%20%2B%2064%20bit-4d9fff" alt="32-bit and 64-bit">
   <img src="https://img.shields.io/badge/Rust-100%25-e02a55?logo=rust" alt="Written in Rust">
   <img src="https://img.shields.io/badge/Kotlin-0%20lines-8b92a3" alt="Zero Kotlin">
@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/eren-coder07/madify-android/releases/latest"><b>Download APK</b></a>
+  &nbsp;·&nbsp; <a href="#features">Features</a>
   &nbsp;·&nbsp; <a href="#build-from-source">Build from source</a>
   &nbsp;·&nbsp; <a href="#how-is-this-pure-rust">How is this pure Rust?</a>
   &nbsp;·&nbsp; <a href="https://github.com/madriztra/Madify">Windows original</a>
@@ -24,36 +25,43 @@
 <p align="center">
   <table>
     <tr>
-      <td><img src="images/home.png" alt="Madify home page with the Living Crater" width="200"></td>
-      <td><img src="images/menu.png" alt="Tabs, Ember tab and actions" width="200"></td>
-      <td><img src="images/settings.png" alt="Settings with 12 themes" width="200"></td>
-      <td><img src="images/home-light.png" alt="Soft Light theme" width="200"></td>
+      <td><img src="images/home.png" alt="Home with the Living Crater and shield stats" width="180"></td>
+      <td><img src="images/menu.png" alt="Hamburger menu panel" width="180"></td>
+      <td><img src="images/shields.png" alt="Shields panel with blocked counters" width="180"></td>
+      <td><img src="images/settings.png" alt="Settings with 12 themes" width="180"></td>
+      <td><img src="images/extensions.png" alt="Extensions manager" width="180"></td>
     </tr>
   </table>
 </p>
 
-**Madify is a free, lightweight web browser for Android** — a port of [Madify for Windows](https://github.com/madriztra/Madify) by madriztra. It has 12 color themes, ad and tracker blocking, an Ember tab that burns itself, a download queue, page translation, and six languages — all inside a **1.04 MB universal APK** (337 KB if you pick a single 32-bit ABI). That is smaller than the icon of most other browsers, and it runs on **32-bit and 64-bit phones alike**.
+**Madify is a free, lightweight web browser for Android** — a port of [Madify for Windows](https://github.com/madriztra/Madify) by madriztra. Version 3 turns it into a Brave-class privacy browser: an ultra-aggressive shield with live counters, Chrome-style userscript extensions, real multi-profiles, nine wallpapers, a sexy bundled font — and it all still fits in a **1.66 MB universal APK** (733 KB for arm64 alone). Smaller than the icon of most other browsers.
 
-## Why Madify
-
-The entire browser core — window, tabs, settings, downloads, ad blocking — is native Rust, about 330 KB compiled. Web pages are rendered by Android's System WebView (Chromium), which every Android device already includes, so sites work the way you expect. No Kotlin, no Jetpack Compose, no Gradle, no bundled browser engine — nothing you don't need.
+## Features
 
 | | |
 | --- | --- |
-| **Living Crater** | A volcano on your home page. Its lava glow follows your battery, its sky follows the time of day, and embers rise from the crater. |
-| **Ember tab** | A tab that burns itself after 5, 15, 30 or 60 minutes — wiping cookies, site data and history. Your normal tabs stay signed in. |
-| **12 themes** | Midnight, AMOLED black, Graphite, Ember, Forest, Ocean, Plum, Rose, Coffee, Soft Light, Paper and Mint — they recolor the whole browser, including the system bars. |
-| **Shield** | Hosts-based ad and tracker blocking for 100+ networks (DoubleClick, Criteo, Taboola, Outbrain, ScoreCard, Hotjar and friends), enforced in Rust before requests reach the network. |
+| **Shield — ultra aggressive** | Hundreds of ad/tracker hosts, URL patterns (`/pagead/`, popunders, prebid…), first-label rules (`ads.*`, `analytics.*`, `tracker.*`) and cosmetic element-hiding. Blocked requests **never touch the network**. One switch to turn it down if a site breaks. |
+| **Blocked, counted, on your face** | Every blocked ad/tracker increments a live counter — **on the home page**, in the Shields panel (total / today / this site) and as a chip in the URL bar. |
+| **Chrome extensions** | A userscript engine in the **Tampermonkey format**: `==UserScript==` headers, `@match`/`@run-at`, a `GM_*` compatibility API. Install from a URL (Greasyfork, raw.githubusercontent…) or paste code. Three built-ins ship in the binary: *Video Speed Control*, *Expand All*, *Dark Web*. |
+| **Profiles** | Switch identities like Brave. On WebView 130+ each profile has **its own cookies and site data** (`androidx.webkit` ProfileStore); everywhere it has its own history, bookmarks, theme, wallpaper and settings. |
+| **Real backgrounds** | Nine wallpapers — the battery-reactive *Living Crater*, plus Aurora, Dunes, Ocean, Nebula, Neon City, Forest, Silk and Monsoon — razor-sharp vector art baked into the binary. |
+| **Sexy font** | Bundled variable **Inter** + **Space Grotesk**, served by the Rust core itself, for the whole UI. |
+| **Ember tab** | The signature Madify tab that burns itself after 5/15/30/60 minutes — cookies, storage and history. |
+| **Private tab** | A throwaway session on its own ephemeral profile, destroyed when you leave it. |
+| **Brave-grade privacy kit** | HTTPS upgrades, tracking-parameter stripping (`utm_*`, `fbclid`, `gclid`…), canvas/WebGL fingerprint noise, Do-Not-Track, per-site script blocking, Safe Browsing, night mode, shred-on-exit. |
+| **Everything else** | Bookmarks, find-in-page, share/copy/open-in-browser, downloads, page translation, tab drawer, six languages (incl. RTL Arabic), text zoom, 12 themes, Private DNS guide, desktop-site toggle. |
+
+**No telemetry. Ever.** Madify has no server, contacts nothing for updates, and asks for exactly one permission: `INTERNET`.
 
 ## Everything else
 
-- **Downloads** with notifications, resume and a folder of your choice, powered by Android's DownloadManager
+- **Downloads** with notifications, powered by Android's DownloadManager
 - **Page translation** via Google Translate, in place
 - **Six languages:** English, Indonesia, Español, 中文, العربية (right-to-left), Tiếng Việt
 - **Encrypted DNS** for every app via Android Private DNS (one-line guide built into Settings)
-- **Tab switcher with session restore** — your tabs come back when the process dies
-- **Desktop site** toggle per session, real back-button behavior, external links (mailto, tel, market…) handed to the right apps
-- **No telemetry. Ever.** Madify has no server, contacts nothing for updates, and asks for exactly one permission: `INTERNET`
+- **Tab drawer with session restore** — your tabs come back when the process dies
+- **12 themes** that recolor the whole browser, including the system bars and their icons
+- **Desktop site** toggle, real back-button behavior, external links (mailto, tel, market…) handed to the right apps
 
 ## How is this pure Rust?
 
@@ -61,83 +69,54 @@ Android requires a Java entry point — so Madify keeps it to the absolute minim
 
 ```
 madify-android/
-├── src/            ← the whole browser, 100% Rust (~1,250 lines)
-│   ├── browser.rs  ← UI construction, control tick, downloads, themes
-│   ├── adblock.rs  ← the 100+ host shield
-│   ├── jnihelp.rs  ← a tiny raw-JNI layer (uses jvalue*A variants)
-│   └── state.rs    ← session persistence, no serde, no JSON
-├── build.rs        ← Rust that GENERATES the ~40-line Java shim at compile time
-├── assets/         ← the HTML chrome, embedded into the Rust binary
-└── apk.sh          ← cargo + aapt2 + javac/d8 + zipalign + apksigner — no Gradle
+├── src/             ← the whole browser, 100% Rust
+│   ├── browser.rs   ← UI, tabs, profiles, shields panel, injection, fonts
+│   ├── adblock.rs   ← the ultra-aggressive shield + block counters
+│   ├── ext.rs       ← userscript (Tampermonkey-format) extension engine
+│   ├── jnihelp.rs   ← a tiny raw-JNI layer (uses jvalue*A variants)
+│   └── state.rs     ← key-value persistence, no serde, no JSON
+├── build.rs         ← Rust that GENERATES the ~40-line Java shim at compile time
+├── assets/          ← the HTML chrome + bundled fonts, embedded in the binary
+├── libs/            ← androidx.webkit classes.jar (dexed once, for profiles)
+└── apk.sh           ← cargo + aapt2 + javac/d8 + zipalign + apksigner — no Gradle
 ```
 
 - **Zero committed `.java` / `.kt` files.** The only Java in the app — a 40-line shim that forwards the activity lifecycle into Rust — is synthesized by `build.rs` into `OUT_DIR` when you compile.
-- **The browser shell is embedded in the Rust binary.** The home page, toolbar, tab drawer, settings panel, 12 themes and all six languages are compiled into `libmadify.so` via `include_str!`.
-- **Rust drives Android over raw JNI.** Two WebViews (toolbar + content) are created, resized and navigated from Rust; a 250 ms control tick reads the chrome UI through a cookie command channel and acts on it.
-- **`java.lang.reflect.Proxy` + a generated `InvocationHandler`** let Rust implement Java interfaces (Runnable, DownloadListener, ValueCallback) without a single hand-written listener class.
+- **The browser shell is embedded in the Rust binary.** Home page, toolbar, menu, shields panel, settings, profiles, extensions manager and all six languages are compiled into `libmadify.so` via `include_str!`.
+- **Rust drives Android over raw JNI.** WebViews are created, resized and navigated from Rust; a 250 ms control tick plus a **synchronous `madify://` command channel** (URL interception — zero latency for panel resizing) connect Rust to the chrome.
+- **`java.lang.reflect.Proxy` + a generated `InvocationHandler`** let Rust implement Java interfaces (Runnable, DownloadListener, FindListener, ValueCallback) without a single hand-written listener class.
 
-The result: a control plane of ~1,245 lines of Rust. The universal APK carries three stripped native cores (armv7 277 KB, arm64 355 KB, x86_64 386 KB) plus a 2.7 KB generated glue dex — nothing else.
-
-## Install
-
-Grab an APK from the [latest release](https://github.com/eren-coder07/madify-android/releases/latest):
-
-| APK | ABIs | Size | For |
-| --- | --- | --- | --- |
-| **Madify-v2.0.0-universal.apk** | arm64-v8a + **armeabi-v7a** + x86_64 | 1.04 MB | everyone — phones old or new, emulators too |
-| Madify-v2.0.0-armv7.apk | **armeabi-v7a** (32-bit) | 337 KB | older 32-bit phones |
-| Madify-v2.0.0-arm64.apk | arm64-v8a (64-bit) | 413 KB | every modern phone |
-
-1. Download the **universal** APK (or the one matching your device).
-2. Open it and install. Play Protect may ask for confirmation on sideloaded apps.
-3. Compare the SHA-256 on the release page if you want to be sure.
-
-**Requirements:** Android 7.0 or newer. Works on 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) devices, and on x86_64 emulators.
+The universal APK carries three stripped native cores (arm64 515 KB, armv7 411 KB, x86_64 555 KB), a 118 KB dex (generated glue + `androidx.webkit` for profiles) and 70 KB of bundled fonts — nothing else.
 
 ## Build from source
 
-You need Rust (`rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android`), JDK 17+, Android build-tools 34, platform android-34 and NDK r27 — then:
+Requirements: Rust with the Android targets, JDK 17+, Android platform + build-tools + NDK.
 
 ```bash
-./apk.sh universal   # arm64-v8a + armeabi-v7a + x86_64 in one APK → dist/
-./apk.sh arm64       # 64-bit only
-./apk.sh armv7       # 32-bit only
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+
+export ANDROID_JAR=$SDK/platforms/android-34/android.jar
+export BT_DIR=$SDK/build-tools/34.0.0
+export NDK_DIR=$SDK/ndk/27.2.12479018
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+
+./apk.sh universal   # or: arm64 | armv7
 ```
 
-No Gradle. No wrapper downloads. A GitHub Actions workflow (`.github/workflows/release.yml`) builds the APK on every push and attaches it to releases automatically.
+The APK lands in `dist/`. No Gradle. No Kotlin compiler. No manifest merging.
 
-## Differences from the Windows version
+## Install
 
-| Windows Madify | Android port |
-| --- | --- |
-| WebView2 (Chromium, ~bundled) | System WebView (Chromium, already on your device) |
-| Encrypted DNS built in | Android **Private DNS** (system-wide, guide in Settings) |
-| Extensions (.crx) | Not yet — on the roadmap |
-| Real memory fire meter | Crater follows **battery** instead (Android gives Rust no memory API) |
-| Media downloads / HLS | Direct file downloads via DownloadManager |
-
-## FAQ
-
-**Is it really pure Rust?** Every line of committed code is Rust except the manifest and two XML resource files. The Java shim is generated at build time by Rust, and the browser UI is HTML embedded in the Rust binary. `git grep -il kotlin` finds nothing.
-
-**How can a browser be smaller than its own icon?** It doesn't carry an engine. Chromium already lives in your phone as the System WebView; Madify is a ~300 KB Rust control plane for it. That's the same trick the Windows original plays with WebView2.
-
-**Does the shield break sites?** The list is deliberately conservative — ad and analytics networks only. Sites that misbehave can be loaded with the shield... well, watch the roadmap.
-
-**Why does the crater care about my battery?** The Windows crater follows RAM; Android only exposes memory to Java. Battery is the honest substitute — and the Battery API is read by the home page itself, not by us.
-
-## Roadmap
-
-- [ ] Per-site shield toggle and custom filter lists
-- [ ] In-app download manager UI (progress, speed, pause)
-- [ ] Search suggestions
-- [ ] Full-profile private browsing (isolated WebView profile)
-- [ ] Bookmarks manager with folders and import/export
-- [x] Universal release APK (armeabi-v7a + arm64-v8a + x86_64) — shipped in v2.0.0
-- [x] Real Madify logo + SVG icon set across the whole UI — shipped in v2.0.0
+1. Grab `Madify-v3.0.0-universal.apk` from [Releases](https://github.com/eren-coder07/madify-android/releases/latest) (or the arm64/armv7 APK for your phone)
+2. Allow "install unknown apps" for your file manager
+3. Install — it runs on Android 7.0+ and needs no other permissions
 
 ## Credits
 
-Madify for Android is a port of **[Madify](https://github.com/madriztra/Madify)** by **madriztra** — a Rust browser for Windows 10/11. The launcher icon and the Living Crater concept belong to the original project. Both projects are MIT licensed; see [LICENSE](LICENSE).
+- [Madify for Windows](https://github.com/madriztra/Madify) by **madriztra** — the original
+- Fonts: [Inter](https://rsms.me/inter/) by Rasmus Andersson, [Space Grotesk](https://floriankarsten.github.io/space-grotesk/) by Florian Karsten (both OFL)
+- Multi-profile support via [androidx.webkit](https://developer.android.com/reference/androidx/webkit/package-summary) ProfileStore (Apache 2.0)
 
-*Madify for Android is an independent port and is not affiliated with or endorsed by the original author — but it is built with the same love for tiny software.*
+## License
+
+[MIT](LICENSE) — with love, for a smaller and calmer web.

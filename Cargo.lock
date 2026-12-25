@@ -32,7 +32,7 @@ dependencies = [
 
 [[package]]
 name = "madify"
-version = "2.0.0"
+version = "3.0.0"
 dependencies = [
  "jni-sys 0.3.1",
 ]

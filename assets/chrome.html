@@ -5,53 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Madify</title>
 <style>
+@font-face{font-family:'Inter';src:url('fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'SpaceGrotesk';src:url('fonts/grotesk.woff2') format('woff2');font-weight:300 700;font-display:swap}
 :root{--bg:#14161c;--panel:#1b1e26;--panel2:#22262f;--text:#e8eaf0;--muted:#8b92a3;--accent:#e02a55;--accent2:#ff7a2f;--border:#2b303c}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 html,body{height:100%;background:var(--bg);color:var(--text);overflow:hidden}
 body{display:flex;flex-direction:column}
-#bar{display:flex;align-items:center;gap:8px;padding:10px 12px 12px;background:var(--bg)}
+#bar{display:flex;align-items:center;gap:7px;padding:10px 10px 12px;background:var(--bg);flex:none}
 .ibtn{background:none;border:none;color:var(--muted);width:34px;height:34px;flex:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .ibtn:active{background:var(--panel2)}
 .ibtn svg{width:19px;height:19px;display:block}
-#pill{flex:1;display:flex;align-items:center;gap:8px;background:var(--panel);border:1.5px solid var(--border);border-radius:22px;padding:7px 14px;min-width:0;transition:border-color .2s}
+#pill{flex:1;display:flex;align-items:center;gap:8px;background:var(--panel);border:1.5px solid var(--border);border-radius:22px;padding:7px 12px;min-width:0;transition:border-color .2s}
 #pill.loading{border-color:var(--accent2)}
 #omni{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14.5px;min-width:0}
 #omni::placeholder{color:var(--muted)}
 #lock{color:var(--muted);flex:none;display:flex;align-items:center}
-#lock svg{width:14px;height:14px}
-#emberBadge{flex:none;display:none;align-items:center;gap:4px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:3px 8px}
+#lock svg{width:13px;height:13px}
+#shChip{flex:none;display:none;align-items:center;gap:4px;color:var(--accent);font:700 11px 'Inter';cursor:pointer;padding:2px 4px}
+#shChip.on{display:flex}
+#shChip svg{width:13px;height:13px}
+#emberBadge{flex:none;display:none;align-items:center;gap:4px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font:700 11px 'Inter';border-radius:10px;padding:3px 8px}
 #emberBadge.on{display:flex}
 #emberBadge svg{width:11px;height:11px}
-.overlay{flex:1;background:var(--panel);border-top:1px solid var(--border);padding:14px;overflow-y:auto;display:none}
-.overlay.open{display:block}
-.brand{display:flex;align-items:center;gap:10px;padding:2px 2px 4px}
-.brand img{width:36px;height:36px;border-radius:9px;flex:none}
-.brand .bn{font-size:17px;font-weight:700;letter-spacing:.2px;line-height:1.15}
-.brand .bv{font-size:10.5px;color:var(--muted)}
-.sec{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
-.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;cursor:pointer;font-size:14.5px}
+#starBtn.on{color:var(--accent2)}
+#panels{position:relative;flex:none}
+.panel{display:none;margin:6px 10px 14px;background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.5);overflow:hidden;opacity:0;transform:translateY(-10px) scale(.985);transition:opacity .16s ease,transform .18s ease}
+.panel.open{opacity:1;transform:none}
+.phead{display:flex;align-items:center;gap:10px;padding:13px 14px 9px;border-bottom:1px solid var(--border)}
+.phead .pt{flex:1;font:700 16px 'SpaceGrotesk';letter-spacing:.3px}
+.phead .ibtn{width:30px;height:30px}
+.pbody{padding:6px 8px 10px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sec{font:700 10.5px 'Inter';letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:12px 6px 6px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:12px;cursor:pointer;font-size:14.5px}
 .row:active{background:var(--panel2)}
 .row .ic{width:26px;height:20px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted)}
 .row .ic svg{width:17px;height:17px}
+.row .rgt{margin-left:auto;color:var(--muted);font-size:12.5px;display:flex;align-items:center;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 2px}
+.brand img{width:34px;height:34px;border-radius:9px;flex:none}
+.brand .bn{font:700 17px 'SpaceGrotesk';letter-spacing:.2px;line-height:1.1}
+.brand .bv{font-size:10.5px;color:var(--muted)}
+#profChip{display:flex;align-items:center;gap:8px;margin-left:auto;background:var(--panel2);border:none;color:var(--text);border-radius:16px;padding:5px 10px 5px 5px;cursor:pointer;font-size:12.5px;font-weight:600}
+#profChip .av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
 .tabrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14px;color:var(--muted)}
 .tabrow:active,.tabrow.cur{background:var(--panel2);color:var(--text)}
 .tabrow .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabrow .cl{color:var(--muted);padding:4px;display:flex;align-items:center}
 .tabrow .cl svg{width:13px;height:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.sw{border-radius:12px;padding:10px 6px;text-align:center;font-size:10px;cursor:pointer;border:2px solid transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 4px}
+.sw{border-radius:12px;padding:10px 4px;text-align:center;font-size:10px;cursor:pointer;border:2px solid transparent;color:#fff}
 .sw.sel{border-color:#fff}
-select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:14px;outline:none}
-.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px;font-size:14.5px}
+select,input.tf,textarea.tf{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:14px;outline:none;font-family:'Inter'}
+textarea.tf{min-height:110px;resize:vertical;font-family:ui-monospace,monospace;font-size:12.5px}
+.togglerow{display:flex;justify-content:space-between;align-items:center;padding:11px 10px;font-size:14.5px;cursor:pointer}
 .switch{position:relative;width:44px;height:24px;background:var(--panel2);border-radius:12px;transition:.2s;flex:none}
 .switch.on{background:var(--accent)}
 .switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
 .switch.on::after{left:23px}
-.help{background:var(--panel2);border-radius:12px;padding:12px;font-size:12.5px;color:var(--muted);line-height:1.55}
-.btn{display:flex;width:100%;background:var(--panel2);color:var(--accent);border:none;border-radius:12px;padding:12px;font-size:14.5px;font-weight:600;cursor:pointer;margin-top:10px;align-items:center;justify-content:center;gap:8px}
+.help{background:var(--panel2);border-radius:12px;padding:11px;font-size:12.5px;color:var(--muted);line-height:1.55;margin:6px}
+.btn{display:flex;width:100%;background:var(--panel2);color:var(--accent);border:none;border-radius:12px;padding:11px;font:600 14px 'Inter';cursor:pointer;margin-top:8px;align-items:center;justify-content:center;gap:8px}
 .btn svg{width:16px;height:16px;flex:none}
-.about{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+.btn.warn{color:var(--accent2)}
+.about{font-size:12px;color:var(--muted);line-height:1.6;margin:12px 8px 4px}
 .about b{color:var(--text)}
+.big{ text-align:center;padding:8px 0 4px}
+.big .num{font:800 34px 'SpaceGrotesk';letter-spacing:.5px;color:var(--accent2)}
+.big .lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.mini{display:flex;gap:8px;justify-content:center;margin:8px 0 2px}
+.mini .m{background:var(--panel2);border-radius:10px;padding:7px 12px;font-size:11.5px;color:var(--muted)}
+.mini .m b{color:var(--text)}
+.empt{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+#findbar .fwrap{display:flex;align-items:center;gap:6px;padding:4px}
+#findbar input{flex:1}
+#findCnt{font-size:12px;color:var(--muted);min-width:44px;text-align:center}
+.profrow{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;cursor:pointer}
+.profrow:active{background:var(--panel2)}
+.profrow .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.profrow .pn{flex:1;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profrow .act{color:var(--accent);font-size:12px;font-weight:700}
+.profrow .mini2{display:flex;gap:2px;align-items:center}
+.profrow .act svg{width:16px;height:16px}
+.profrow .mini2 .ibtn{width:28px;height:28px}
+.profrow .mini2 .ibtn svg{width:14px;height:14px}
+.extrow{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:12px}
+.extrow:active{background:var(--panel2)}
+.extrow .en{flex:1;min-width:0}
+.extrow .en .t{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.extrow .en .d{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bmrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer}
+.bmrow:active{background:var(--panel2)}
+.bmrow .bu{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.bmrow .cl{color:var(--muted);padding:4px;display:flex}
+.bmrow .cl svg{width:13px;height:13px}
 </style>
 </head>
 <body>
@@ -61,48 +106,149 @@ select{width:100%;background:var(--panel2);color:var(--text);border:1px solid va
     <span id="emberBadge" hidden></span>
     <input id="omni" autocomplete="off" spellcheck="false" list="sug" placeholder="Search or type a URL">
     <datalist id="sug"></datalist>
+    <span id="shChip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span id="shChipN"></span></span>
     <span id="lock"></span>
   </div>
+  <button class="ibtn" id="starBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
   <button class="ibtn" id="reloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
   <button class="ibtn" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
 </div>
 
-<div class="overlay" id="drawer">
-  <div class="brand"><img src="data:image/png;base64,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" alt="Madify"><div><div class="bn">Madify</div><div class="bv">pure-Rust browser</div></div></div>
-  <div class="sec" id="t-tabs">Tabs</div>
-  <div id="tablist"></div>
-  <button class="btn" id="newTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span id="t-newtab">New tab</span></button>
-  <div class="sec" id="t-actions">Actions</div>
-  <div class="row" id="emberRow"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><span id="t-ember">Ember tab (burns in...)</span></div>
-  <div class="row" id="emberOpts" hidden>
-    <span style="flex:1"></span>
-    <button class="ibtn" data-min="5">5m</button><button class="ibtn" data-min="15">15m</button>
-    <button class="ibtn" data-min="30">30m</button><button class="ibtn" data-min="60">60m</button>
+<div id="panels">
+
+<!-- ======================= MENU ======================= -->
+<div class="panel" id="p-menu">
+  <div class="phead"><div class="brand" style="padding:0"><img src="data:image/png;base64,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" alt=""><div><div class="bn">Madify</div><div class="bv" id="bv1">pure-Rust browser</div></div></div>
+    <button id="profChip"><span class="av" id="profAv">D</span><span id="profName">Default</span></button></div>
+  <div class="pbody">
+    <div class="sec" id="t-tabs">Tabs</div>
+    <div id="tablist"></div>
+    <button class="btn" id="newTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span id="t-newtab">New tab</span></button>
+    <div class="sec" id="t-actions">Actions</div>
+    <div class="row" id="emberRow"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><span id="t-ember">Ember tab — burns in...</span></div>
+    <div class="row" id="emberOpts" hidden><span style="flex:1"></span>
+      <button class="ibtn" data-min="5">5m</button><button class="ibtn" data-min="15">15m</button>
+      <button class="ibtn" data-min="30">30m</button><button class="ibtn" data-min="60">60m</button>
+    </div>
+    <div class="row" id="privateRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20"/><circle cx="12" cy="12" r="10"/></svg></span><span id="t-private">Private tab</span><span class="rgt" id="privateState"></span></div>
+    <div class="row" id="bookmarksRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span id="t-bookmarks">Bookmarks</span></div>
+    <div class="row" id="findRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span id="t-find">Find in page</span></div>
+    <div class="row" id="translateRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9z"/></svg></span><span id="t-translate">Translate page</span></div>
+    <div class="row" id="downloadsRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span id="t-downloads">Downloads</span></div>
+    <div class="row" id="settingsRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><span id="t-settings">Settings</span></div>
   </div>
-  <div class="row" id="translateRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9z"/></svg></span><span id="t-translate">Translate page</span></div>
-  <div class="row" id="downloadsRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span id="t-downloads">Downloads</span></div>
-  <div class="row" id="settingsRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><span id="t-settings">Settings</span></div>
 </div>
 
-<div class="overlay" id="settings">
-  <div class="brand"><img src="data:image/png;base64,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" alt="Madify"><div><div class="bn">Madify</div><div class="bv">v2.0.0 for Android</div></div></div>
-  <div class="sec" id="t-themes">Themes</div>
-  <div class="grid" id="themeGrid"></div>
-  <div class="sec" id="t-language">Language</div>
-  <select id="langSel"></select>
-  <div class="sec" id="t-engine">Search engine</div>
-  <select id="engineSel"></select>
-  <div class="sec" id="t-misc">More</div>
-  <div class="toggle"><span id="t-desktop">Desktop site</span><div class="switch" id="uaSwitch"></div></div>
-  <div class="sec">Private DNS (encrypted DNS)</div>
-  <div class="help" id="t-pdnshelp">Android routes DNS for every app. Open <b>Settings &#8594; Network &#8594; Private DNS</b> and enter <b>dns.google</b>, <b>one.one.one.one</b> or <b>dns.adguard-dns.com</b> to encrypt DNS for Madify and everything else.</div>
-  <button class="btn" id="clearBtn" style="color:var(--accent)"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="t-cleardata">Burn cookies and data</span></button>
-  <div class="about"><b>Madify for Android 2.0.0</b><br>A pure-Rust browser core — no Kotlin, no Gradle, APK under 2 MB.<br>Port of <b>Madify</b> by madriztra. System WebView (Chromium) renders pages.</div>
+<!-- ======================= SHIELDS ======================= -->
+<div class="panel" id="p-shields">
+  <div class="phead"><span class="ic" style="color:var(--accent)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div class="pt" id="t-shields">Shields</div><button class="ibtn xclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="pbody">
+    <div class="big"><div class="num" id="shTotal">0</div><div class="lbl" id="t-blocked">ads &amp; trackers blocked</div>
+      <div class="mini"><span class="m" id="t-today">Today: <b>0</b></span><span class="m" id="t-site">This site: <b>0</b></span></div>
+    </div>
+    <div class="togglerow"><span id="t-shsite">Shields on this site</span><div class="switch" id="swSite"></div></div>
+    <div class="togglerow"><span id="t-shaggr">Aggressive blocking</span><div class="switch" id="swAggr"></div></div>
+    <div class="togglerow"><span id="t-shfp">Fingerprint protection</span><div class="switch" id="swFp"></div></div>
+    <div class="togglerow"><span id="t-shjs">Block scripts on this site</span><div class="switch" id="swJs"></div></div>
+    <div class="togglerow"><span id="t-shhttps">Upgrade connections to HTTPS</span><div class="switch" id="swHttps"></div></div>
+    <div class="togglerow"><span id="t-shclean">Strip tracking from URLs</span><div class="switch" id="swClean"></div></div>
+    <div class="togglerow"><span id="t-shdnt">Send Do-Not-Track</span><div class="switch" id="swDnt"></div></div>
+    <div class="help" id="t-shhelp">Blocked requests never touch the network. Aggressive mode may occasionally hide a page element that looks like an ad.</div>
+  </div>
+</div>
+
+<!-- ======================= SETTINGS ======================= -->
+<div class="panel" id="p-settings">
+  <div class="phead"><div class="pt" id="t-settings2">Settings</div><button class="ibtn xclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="pbody">
+    <div class="row" id="profRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span id="t-profiles">Profiles</span><span class="rgt" id="profCount"></span></div>
+    <div class="row" id="extRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span id="t-extensions">Extensions</span><span class="rgt" id="extCount"></span></div>
+    <div class="sec" id="t-themes">Themes</div>
+    <div class="grid" id="themeGrid"></div>
+    <div class="row" id="bgRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span><span id="t-wallpaper">Home backgrounds</span></div>
+    <div class="sec" id="t-language">Language</div>
+    <select id="langSel"></select>
+    <div class="sec" id="t-engine">Search engine</div>
+    <select id="engineSel"></select>
+    <div class="sec" id="t-zoom">Text size</div>
+    <div style="display:flex;gap:8px;align-items:center;padding:0 6px">
+      <button class="ibtn" id="tzMinus" style="background:var(--panel2);border-radius:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <div id="tzVal" style="flex:1;text-align:center;font-size:14px;color:var(--muted)">100%</div>
+      <button class="ibtn" id="tzPlus" style="background:var(--panel2);border-radius:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+    </div>
+    <div class="sec" id="t-misc">More</div>
+    <div class="togglerow"><span id="t-desktop">Desktop site</span><div class="switch" id="uaSwitch"></div></div>
+    <div class="togglerow"><span id="t-night">Night mode</span><div class="switch" id="nightSwitch"></div></div>
+    <div class="togglerow"><span id="t-safe">Safe Browsing</span><div class="switch" id="safeSwitch"></div></div>
+    <div class="togglerow"><span id="t-cookies">Accept cookies</span><div class="switch" id="cookieSwitch"></div></div>
+    <div class="togglerow"><span id="t-shred">Shred data on exit</span><div class="switch" id="shredSwitch"></div></div>
+    <div class="sec" id="t-clear">Clear browsing data</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 6px">
+      <button class="btn" style="margin:0" id="cHist" data-w="history">History</button>
+      <button class="btn" style="margin:0" id="cCache" data-w="cache">Cache</button>
+      <button class="btn" style="margin:0" id="cCook" data-w="cookies">Cookies</button>
+      <button class="btn warn" style="margin:0" id="cAll" data-w="all">Everything</button>
+    </div>
+    <div class="sec">Private DNS (encrypted DNS)</div>
+    <div class="help" id="t-pdnshelp">Android routes DNS for every app. Open <b>Settings &#8594; Network &#8594; Private DNS</b> and enter <b>dns.google</b>, <b>one.one.one.one</b> or <b>dns.adguard-dns.com</b> to encrypt DNS for Madify and everything else.</div>
+    <button class="btn" id="clearBtn" style="color:var(--accent)"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="t-cleardata">Burn cookies and data</span></button>
+    <div class="about" id="t-about"><b>Madify for Android 3.0.0</b><br>A pure-Rust browser core — no Kotlin, no Gradle, APK under 2 MB.<br>Port of <b>Madify</b> by madriztra. System WebView (Chromium) renders pages.</div>
+  </div>
+</div>
+
+<!-- ======================= PROFILES ======================= -->
+<div class="panel" id="p-profiles">
+  <div class="phead"><div class="pt" id="t-profiles2">Profiles</div><button class="ibtn xclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="pbody">
+    <div id="profList"></div>
+    <div style="display:flex;gap:8px;padding:6px 6px 0">
+      <input class="tf" id="profNameIn" placeholder="New profile name">
+      <button class="btn" style="margin:0;width:auto;padding:0 16px" id="profAddBtn">Add</button>
+    </div>
+    <div class="help" id="t-profhelp">Each profile keeps its own history, bookmarks, theme and — on WebView 130+ — its own cookies and site data.</div>
+  </div>
+</div>
+
+<!-- ======================= EXTENSIONS ======================= -->
+<div class="panel" id="p-ext">
+  <div class="phead"><div class="pt" id="t-extensions2">Extensions</div><button class="ibtn xclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="pbody">
+    <div id="extList"></div>
+    <div class="sec" id="t-install">Install</div>
+    <div style="display:flex;gap:8px;padding:0 6px">
+      <input class="tf" id="extUrl" placeholder="https://... .user.js">
+      <button class="btn" style="margin:0;width:auto;padding:0 16px" id="extUrlBtn">Go</button>
+    </div>
+    <textarea class="tf" id="extCode" placeholder="Paste userscript code (==UserScript== ...)"></textarea>
+    <button class="btn" id="extPasteBtn">Install pasted code</button>
+    <div class="sec" id="t-store">Built-in scripts</div>
+    <div id="biList"></div>
+    <div class="help" id="t-exthelp">Madify runs Chrome-style userscripts (the Tampermonkey format) with a GM_* compatibility API — install from a URL or paste code. This is what "extensions" can honestly mean inside a 2 MB WebView browser.</div>
+  </div>
+</div>
+
+<!-- ======================= BOOKMARKS ======================= -->
+<div class="panel" id="p-bm">
+  <div class="phead"><div class="pt" id="t-bookmarks2">Bookmarks</div><button class="ibtn xclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="pbody" id="bmList"></div>
+</div>
+
+<!-- ======================= FIND BAR ======================= -->
+<div class="panel" id="p-find">
+  <div class="fwrap">
+    <input class="tf" id="findIn" placeholder="Find in page">
+    <span id="findCnt"></span>
+    <button class="ibtn" id="findPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+    <button class="ibtn" id="findNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="ibtn" id="findClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+</div>
+
 </div>
 
 <script>
 "use strict";
-/* ============================== icons (SVG, no emojis) ============================== */
+/* ============ icons ============ */
 var SV={
  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
  unlock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.53-1.87"/></svg>',
@@ -110,9 +256,13 @@ var SV={
  stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
  hamb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
- flame:'<svg viewBox="0 0 24 24" fill="#ff7a2f" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
+ flame:'<svg viewBox="0 0 24 24" fill="#ff7a2f" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+ edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
 };
-/* ============================== themes ============================== */
+/* ============ themes ============ */
 var THEMES=[
  {n:"Midnight", bg:"#14161c",panel:"#1b1e26",panel2:"#22262f",text:"#e8eaf0",muted:"#8b92a3",accent:"#e02a55",accent2:"#ff7a2f",border:"#2b303c"},
  {n:"AMOLED",   bg:"#000000",panel:"#0d0d0f",panel2:"#17171a",text:"#e6e6e6",muted:"#7f8087",accent:"#e02a55",accent2:"#ff7a2f",border:"#1f1f24"},
@@ -128,109 +278,318 @@ var THEMES=[
  {n:"Mint",     bg:"#eef4ef",panel:"#ffffff",panel2:"#e2ece4",text:"#1c2b22",muted:"#7d8f84",accent:"#25a56b",accent2:"#e0953f",border:"#d8e2da"}
 ];
 var LANGS=[["en","English"],["id","Indonesia"],["es","Español"],["zh","中文"],["ar","العربية"],["vi","Tiếng Việt"]];
-var ENGINES=[["ddg","DuckDuckGo","https://html.duckduckgo.com/html/?q="],["google","Google","https://www.google.com/search?q="],["bing","Bing","https://www.bing.com/search?q="],["startpage","Startpage","https://www.startpage.com/sp/search?query="]];
+var ENGINES=[["ddg","DuckDuckGo","https://html.duckduckgo.com/html/?q="],["brave","Brave Search","https://search.brave.com/search?q="],["google","Google","https://www.google.com/search?q="],["bing","Bing","https://www.bing.com/search?q="],["startpage","Startpage","https://www.startpage.com/sp/search?query="],["ecosia","Ecosia","https://www.ecosia.org/search?q="]];
 var I18N={
- en:{ph:"Search or type a URL",tabs:"Tabs",newtab:"New tab",actions:"Actions",ember:"Ember tab — burns in...",translate:"Translate page",downloads:"Downloads",settings:"Settings",themes:"Themes",language:"Language",engine:"Search engine",misc:"More",desktop:"Desktop site",pdns:"Private DNS (encrypted DNS)",pdnsHelp:"Android routes DNS for every app. Open <b>Settings &#8594; Network &#8594; Private DNS</b> and enter <b>dns.google</b>, <b>one.one.one.one</b> or <b>dns.adguard-dns.com</b> to encrypt DNS for Madify and everything else.",cleardata:"Burn cookies and data",about:"<b>Madify for Android 2.0.0</b><br>A pure-Rust browser core — no Kotlin, no Gradle, APK under 2 MB.<br>Port of <b>Madify</b> by madriztra. System WebView (Chromium) renders pages.",home:"Home",back:"Back",history:"Recent"},
- id:{ph:"Cari atau ketik URL",tabs:"Tab",newtab:"Tab baru",actions:"Tindakan",ember:"Tab Ember — terbakar dalam...",translate:"Terjemahkan halaman",downloads:"Unduhan",settings:"Pengaturan",themes:"Tema",language:"Bahasa",engine:"Mesin pencari",misc:"Lainnya",desktop:"Situs desktop",pdns:"DNS Privat (DNS terenkripsi)",pdnsHelp:"Android merutekan DNS untuk semua aplikasi. Buka <b>Setelan &#8594; Jaringan &#8594; DNS Privat</b> lalu isi <b>dns.google</b>, <b>one.one.one.one</b> atau <b>dns.adguard-dns.com</b> untuk mengenkripsi DNS.",cleardata:"Bakar cookie dan data",about:"<b>Madify untuk Android 2.0.0</b><br>Inti peramban murni Rust — tanpa Kotlin, tanpa Gradle, APK di bawah 2 MB.<br>Porting <b>Madify</b> oleh madriztra. WebView sistem merender halaman.",home:"Beranda",back:"Kembali",history:"Terbaru"},
- es:{ph:"Busca o escribe una URL",tabs:"Pestañas",newtab:"Nueva pestaña",actions:"Acciones",ember:"Pestaña Ember — arde en...",translate:"Traducir página",downloads:"Descargas",settings:"Ajustes",themes:"Temas",language:"Idioma",engine:"Buscador",misc:"Más",desktop:"Sitio de escritorio",pdns:"DNS privado (DNS cifrado)",pdnsHelp:"Android enruta el DNS de todas las apps. Abre <b>Ajustes &#8594; Red &#8594; DNS privado</b> e introduce <b>dns.google</b>, <b>one.one.one.one</b> o <b>dns.adguard-dns.com</b>.",cleardata:"Quemar cookies y datos",about:"<b>Madify para Android 2.0.0</b><br>Núcleo del navegador en Rust puro — sin Kotlin, sin Gradle, APK de menos de 2 MB.<br>Port de <b>Madify</b> de madriztra. WebView del sistema renderiza las páginas.",home:"Inicio",back:"Atrás",history:"Recientes"},
- zh:{ph:"搜索或输入网址",tabs:"标签页",newtab:"新建标签页",actions:"操作",ember:"余烬标签 — 将烧毁...",translate:"翻译页面",downloads:"下载",settings:"设置",themes:"主题",language:"语言",engine:"搜索引擎",misc:"更多",desktop:"桌面版网站",pdns:"私人 DNS（加密 DNS）",pdnsHelp:"Android 为所有应用路由 DNS。打开 <b>设置 &#8594; 网络 &#8594; 私人 DNS</b>，填入 <b>dns.google</b>、<b>one.one.one.one</b> 或 <b>dns.adguard-dns.com</b> 即可加密 DNS。",cleardata:"清除 Cookie 与数据",about:"<b>Madify for Android 2.0.0</b><br>纯 Rust 浏览器内核 — 无 Kotlin、无 Gradle，APK 小于 2 MB。<br>移植自 madriztra 的 <b>Madify</b>。页面由系统 WebView（Chromium）渲染。",home:"主页",back:"返回",history:"最近"},
- ar:{ph:"ابحث أو اكتب رابطًا",tabs:"علامات التبويب",newtab:"علامة تبويب جديدة",actions:"إجراءات",ember:"علامة الجمر — تحترق خلال...",translate:"ترجمة الصفحة",downloads:"التنزيلات",settings:"الإعدادات",themes:"السمات",language:"اللغة",engine:"محرك البحث",misc:"المزيد",desktop:"موقع سطح المكتب",pdns:"DNS خاص (DNS مشفّر)",pdnsHelp:"يوجّه أندرويد DNS لكل التطبيقات. افتح <b>الإعدادات &#8594; الشبكة &#8594; DNS خاص</b> وأدخل <b>dns.google</b> أو <b>one.one.one.one</b> أو <b>dns.adguard-dns.com</b>.",cleardata:"حرق ملفات تعريف الارتباط والبيانات",about:"<b>Madify لأندرويد 2.0.0</b><br>نواة متصفح بلغة Rust الخالصة — بلا Kotlin ولا Gradle، حجم APK أقل من 2 ميغابايت.<br>نقل <b>Madify</b> لمطوره madriztra. WebView النظام يعرض الصفحات.",home:"الرئيسية",back:"رجوع",history:"الأحدث"},
- vi:{ph:"Tìm kiếm hoặc nhập URL",tabs:"Thẻ",newtab:"Thẻ mới",actions:"Thao tác",ember:"Thẻ Ember — cháy sau...",translate:"Dịch trang",downloads:"Tải xuống",settings:"Cài đặt",themes:"Chủ đề",language:"Ngôn ngữ",engine:"Công cụ tìm kiếm",misc:"Thêm",desktop:"Trang bản máy tính",pdns:"DNS riêng (DNS mã hóa)",pdnsHelp:"Android định tuyến DNS cho mọi ứng dụng. Mở <b>Cài đặt &#8594; Mạng &#8594; DNS riêng</b> rồi nhập <b>dns.google</b>, <b>one.one.one.one</b> hoặc <b>dns.adguard-dns.com</b>.",cleardata:"Đốt cookie và dữ liệu",about:"<b>Madify cho Android 2.0.0</b><br>Lõi trình duyệt Rust thuần — không Kotlin, không Gradle, APK dưới 2 MB.<br>Chuyển thể từ <b>Madify</b> của madriztra. WebView hệ thống hiển thị trang.",home:"Trang chủ",back:"Quay lại",history:"Gần đây"}
+en:{ph:"Search or type a URL",tabs:"Tabs",newtab:"New tab",ember:"Ember tab — burns in...",actions:"Actions",private:"Private tab",privateOn:"Private",bookmarks:"Bookmarks",find:"Find in page",translate:"Translate page",downloads:"Downloads",settings:"Settings",themes:"Themes",language:"Language",engine:"Search engine",extensions:"Extensions",install:"Install",store:"Built-in scripts",profiles:"Profiles",wallpaper:"Home backgrounds",zoom:"Text size",misc:"More",desktop:"Desktop site",night:"Night mode",safe:"Safe Browsing",cookies:"Accept cookies",shred:"Shred data on exit",clear:"Clear browsing data",pdns:"Private DNS (encrypted DNS)",pdnsHelp:"Android routes DNS for every app. Open <b>Settings &#8594; Network &#8594; Private DNS</b> and enter <b>dns.google</b>, <b>one.one.one.one</b> or <b>dns.adguard-dns.com</b> to encrypt DNS for Madify and everything else.",cleardata:"Burn cookies and data",about:"<b>Madify for Android 3.0.0</b><br>A pure-Rust browser core — no Kotlin, no Gradle, APK under 2 MB.<br>Port of <b>Madify</b> by madriztra. System WebView (Chromium) renders pages.",home:"Home",shields:"Shields",blocked:"ads &amp; trackers blocked",today:"Today",site:"This site",shsite:"Shields on this site",aggr:"Aggressive blocking",fp:"Fingerprint protection",js:"Block scripts on this site",https:"Upgrade connections to HTTPS",clean:"Strip tracking from URLs",dnt:"Send Do-Not-Track",shhelp:"Blocked requests never touch the network. Aggressive mode may occasionally hide a page element that looks like an ad.",profhelp:"Each profile keeps its own history, bookmarks, theme and — on WebView 130+ — its own cookies and site data.",exthelp:"Madify runs Chrome-style userscripts (the Tampermonkey format) with a GM_* compatibility API — install from a URL or paste code. This is what \"extensions\" can honestly mean inside a 2 MB WebView browser.",add:"Add",name:"New profile name",pasteTitle:"Install pasted code",defaultP:"Default"},
+id:{ph:"Cari atau ketik URL",tabs:"Tab",newtab:"Tab baru",ember:"Tab Ember — terbakar dalam...",actions:"Tindakan",private:"Tab privat",privateOn:"Privat",bookmarks:"Markah",find:"Cari di halaman",translate:"Terjemahkan halaman",downloads:"Unduhan",settings:"Pengaturan",themes:"Tema",language:"Bahasa",engine:"Mesin pencari",extensions:"Ekstensi",install:"Pasang",store:"Skrip bawaan",profiles:"Profil",wallpaper:"Latar beranda",zoom:"Ukuran teks",misc:"Lainnya",desktop:"Situs desktop",night:"Mode malam",safe:"Safe Browsing",cookies:"Terima cookie",shred:"Hancurkan data saat keluar",clear:"Hapus data penjelajahan",pdns:"DNS Privat (DNS terenkripsi)",pdnsHelp:"Android merutekan DNS untuk semua aplikasi. Buka <b>Setelan &#8594; Jaringan &#8594; DNS Privat</b> lalu isi <b>dns.google</b>, <b>one.one.one.one</b> atau <b>dns.adguard-dns.com</b> untuk mengenkripsi DNS.",cleardata:"Bakar cookie dan data",about:"<b>Madify untuk Android 3.0.0</b><br>Inti peramban murni Rust — tanpa Kotlin, tanpa Gradle, APK di bawah 2 MB.<br>Porting <b>Madify</b> oleh madriztra. WebView sistem merender halaman.",home:"Beranda",shields:"Perisai",blocked:"iklan &amp; pelacak diblokir",today:"Hari ini",site:"Situs ini",shsite:"Perisai di situs ini",aggr:"Pemblokiran agresif",fp:"Perlindungan fingerprint",js:"Blokir skrip di situs ini",https:"Tingkatkan ke HTTPS",clean:"Bersihkan pelacak dari URL",dnt:"Kirim Do-Not-Track",shhelp:"Permintaan yang diblokir tidak pernah menyentuh jaringan. Mode agresif kadang bisa menyembunyikan elemen halaman yang mirip iklan.",profhelp:"Setiap profil menyimpan riwayat, markah, tema sendiri — dan pada WebView 130+ cookie serta data situs sendiri.",exthelp:"Madify menjalankan userscript ala Chrome (format Tampermonkey) dengan API kompatibilitas GM_* — pasang dari URL atau tempel kode. Inilah arti \"ekstensi\" yang jujur di peramban WebView 2 MB.",add:"Tambah",name:"Nama profil baru",pasteTitle:"Pasang kode yang ditempel",defaultP:"Bawaan"},
+es:{ph:"Busca o escribe una URL",tabs:"Pestañas",newtab:"Nueva pestaña",ember:"Pestaña Ember — arde en...",actions:"Acciones",private:"Pestaña privada",privateOn:"Privada",bookmarks:"Marcadores",find:"Buscar en la página",translate:"Traducir página",downloads:"Descargas",settings:"Ajustes",themes:"Temas",language:"Idioma",engine:"Buscador",extensions:"Extensiones",install:"Instalar",store:"Scripts integrados",profiles:"Perfiles",wallpaper:"Fondos de inicio",zoom:"Tamaño del texto",misc:"Más",desktop:"Sitio de escritorio",night:"Modo nocturno",safe:"Navegación segura",cookies:"Aceptar cookies",shred:"Destruir datos al salir",clear:"Borrar datos de navegación",pdns:"DNS privado (DNS cifrado)",pdnsHelp:"Android enruta el DNS de todas las apps. Abre <b>Ajustes &#8594; Red &#8594; DNS privado</b> e introduce <b>dns.google</b>, <b>one.one.one.one</b> o <b>dns.adguard-dns.com</b>.",cleardata:"Quemar cookies y datos",about:"<b>Madify para Android 3.0.0</b><br>Núcleo del navegador en Rust puro — sin Kotlin, sin Gradle, APK de menos de 2 MB.<br>Port de <b>Madify</b> de madriztra. WebView del sistema renderiza las páginas.",home:"Inicio",shields:"Escudos",blocked:"anuncios y rastreadores bloqueados",today:"Hoy",site:"Este sitio",shsite:"Escudos en este sitio",aggr:"Bloqueo agresivo",fp:"Protección antihuella",js:"Bloquear scripts en este sitio",https:"Mejorar a HTTPS",clean:"Limpiar rastreadores de las URL",dnt:"Enviar Do-Not-Track",shhelp:"Las solicitudes bloqueadas nunca llegan a la red. El modo agresivo puede ocultar algún elemento que parezca un anuncio.",profhelp:"Cada perfil guarda su propio historial, marcadores y tema — y en WebView 130+, sus propias cookies y datos de sitios.",exthelp:"Madify ejecuta userscripts al estilo Chrome (formato Tampermonkey) con una API compatible GM_* — instala desde una URL o pega código. Eso es, honestamente, una \"extensión\" en un navegador WebView de 2 MB.",add:"Añadir",name:"Nombre del nuevo perfil",pasteTitle:"Instalar código pegado",defaultP:"Predeterminado"},
+zh:{ph:"搜索或输入网址",tabs:"标签页",newtab:"新建标签页",ember:"余烬标签 — 将烧毁...",actions:"操作",private:"隐私标签页",privateOn:"隐私",bookmarks:"书签",find:"在页面中查找",translate:"翻译页面",downloads:"下载",settings:"设置",themes:"主题",language:"语言",engine:"搜索引擎",extensions:"扩展",install:"安装",store:"内置脚本",profiles:"用户配置",wallpaper:"主页背景",zoom:"文字大小",misc:"更多",desktop:"桌面版网站",night:"夜间模式",safe:"安全浏览",cookies:"接受 Cookie",shred:"退出时销毁数据",clear:"清除浏览数据",pdns:"私人 DNS（加密 DNS）",pdnsHelp:"Android 为所有应用路由 DNS。打开 <b>设置 &#8594; 网络 &#8594; 私人 DNS</b>，填入 <b>dns.google</b>、<b>one.one.one.one</b> 或 <b>dns.adguard-dns.com</b> 即可加密 DNS。",cleardata:"清除 Cookie 与数据",about:"<b>Madify for Android 3.0.0</b><br>纯 Rust 浏览器内核 — 无 Kotlin、无 Gradle，APK 小于 2 MB。<br>移植自 madriztra 的 <b>Madify</b>。页面由系统 WebView（Chromium）渲染。",home:"主页",shields:"盾牌",blocked:"个广告与跟踪器被拦截",today:"今日",site:"本站",shsite:"此站点的盾牌",aggr:"激进拦截",fp:"指纹防护",js:"在此站点阻止脚本",https:"升级到 HTTPS",clean:"清除 URL 跟踪参数",dnt:"发送 Do-Not-Track",shhelp:"被拦截的请求不会访问网络。激进模式偶尔会隐藏看起来像广告的页面元素。",profhelp:"每个配置拥有独立的历史、书签和主题 — 在 WebView 130+ 上还拥有独立的 Cookie 与站点数据。",exthelp:"Madify 运行 Chrome 风格的用户脚本（Tampermonkey 格式），提供 GM_* 兼容 API — 可从 URL 安装或粘贴代码。这是 2 MB WebView 浏览器所能实现的\"扩展\"。",add:"添加",name:"新配置名称",pasteTitle:"安装粘贴的代码",defaultP:"默认"},
+ar:{ph:"ابحث أو اكتب رابطًا",tabs:"علامات التبويب",newtab:"علامة تبويب جديدة",ember:"علامة الجمر — تحترق خلال...",actions:"إجراءات",private:"علامة خاصة",privateOn:"خاص",bookmarks:"الإشارات المرجعية",find:"بحث في الصفحة",translate:"ترجمة الصفحة",downloads:"التنزيلات",settings:"الإعدادات",themes:"السمات",language:"اللغة",engine:"محرك البحث",extensions:"الإضافات",install:"تثبيت",store:"سكربتات مدمجة",profiles:"الملفات الشخصية",wallpaper:"خلفيات الصفحة الرئيسية",zoom:"حجم النص",misc:"المزيد",desktop:"موقع سطح المكتب",night:"الوضع الليلي",safe:"التصفح الآمن",cookies:"قبول ملفات تعريف الارتباط",shred:"تدمير البيانات عند الخروج",clear:"مسح بيانات التصفح",pdns:"DNS خاص (DNS مشفّر)",pdnsHelp:"يوجّه أندرويد DNS لكل التطبيقات. افتح <b>الإعدادات &#8594; الشبكة &#8594; DNS خاص</b> وأدخل <b>dns.google</b> أو <b>one.one.one.one</b> أو <b>dns.adguard-dns.com</b>.",cleardata:"حرق ملفات تعريف الارتباط والبيانات",about:"<b>Madify لأندرويد 3.0.0</b><br>نواة متصفح بلغة Rust الخالصة — بلا Kotlin ولا Gradle، حجم APK أقل من 2 ميغابايت.<br>نقل <b>Madify</b> لمطوره madriztra. WebView النظام يعرض الصفحات.",home:"الرئيسية",shields:"الدروع",blocked:"إعلان ومتتبع تم حجبهم",today:"اليوم",site:"هذا الموقع",shsite:"الدروع على هذا الموقع",aggr:"الحجب العدواني",fp:"الحماية من البصمة",js:"حجب السكربتات في هذا الموقع",https:"الترقية إلى HTTPS",clean:"إزالة التتبع من الروابط",dnt:"إرسال Do-Not-Track",shhelp:"الطلبات المحجوبة لا تصل إلى الشبكة إطلاقًا. قد يخفي الوضع العدواني أحيانًا عنصرًا يشبه الإعلان.",profhelp:"كل ملف شخصي يحفظ سجلَه وإشاراته وسمتَه الخاصة — وعلى WebView 130+ ملفات تعريف الارتباط وبيانات المواقع أيضًا.",exthelp:"يشغّل Madify سكربتات المستخدم بنمط Chrome (صيغة Tampermonkey) مع واجهة GM_* متوافقة — ثبّتها من رابط أو الصق الكود. هذا ما تعنيه \"الإضافة\" بصدق في متصفح WebView بحجم 2 ميغابايت.",add:"إضافة",name:"اسم الملف الشخصي الجديد",pasteTitle:"تثبيت الكود الملصق",defaultP:"افتراضي"},
+vi:{ph:"Tìm kiếm hoặc nhập URL",tabs:"Thẻ",newtab:"Thẻ mới",ember:"Thẻ Ember — cháy sau...",actions:"Thao tác",private:"Thẻ riêng tư",privateOn:"Riêng tư",bookmarks:"Dấu trang",find:"Tìm trong trang",translate:"Dịch trang",downloads:"Tải xuống",settings:"Cài đặt",themes:"Chủ đề",language:"Ngôn ngữ",engine:"Công cụ tìm kiếm",extensions:"Tiện ích",install:"Cài đặt",store:"Kịch bản tích hợp",profiles:"Hồ sơ",wallpaper:"Hình nền trang chủ",zoom:"Cỡ chữ",misc:"Thêm",desktop:"Trang bản máy tính",night:"Chế độ đêm",safe:"Duyệt web an toàn",cookies:"Chấp nhận cookie",shred:"Xóa dữ liệu khi thoát",clear:"Xóa dữ liệu duyệt web",pdns:"DNS riêng (DNS mã hóa)",pdnsHelp:"Android định tuyến DNS cho mọi ứng dụng. Mở <b>Cài đặt &#8594; Mạng &#8594; DNS riêng</b> rồi nhập <b>dns.google</b>, <b>one.one.one.one</b> hoặc <b>dns.adguard-dns.com</b>.",cleardata:"Đốt cookie và dữ liệu",about:"<b>Madify cho Android 3.0.0</b><br>Lõi trình duyệt Rust thuần — không Kotlin, không Gradle, APK dưới 2 MB.<br>Chuyển thể từ <b>Madify</b> của madriztra. WebView hệ thống hiển thị trang.",home:"Trang chủ",shields:"Khiên",blocked:"quảng cáo &amp; trình theo dõi bị chặn",today:"Hôm nay",site:"Trang này",shsite:"Khiên trên trang này",aggr:"Chặn quyết liệt",fp:"Bảo vệ vân tay",js:"Chặn kịch bản trên trang này",https:"Nâng cấp lên HTTPS",clean:"Loại theo dõi khỏi URL",dnt:"Gửi Do-Not-Track",shhelp:"Yêu cầu bị chặn không bao giờ chạm tới mạng. Chế độ quyết liệt thỉnh thoảng có thể ẩn một phần tử trông giống quảng cáo.",profhelp:"Mỗi hồ sơ có riêng lịch sử, dấu trang, chủ đề — và trên WebView 130+ là cả cookie và dữ liệu trang riêng.",exthelp:"Madify chạy userscript kiểu Chrome (định dạng Tampermonkey) với API tương thích GM_* — cài từ URL hoặc dán mã. Đây là nghĩa thật của \"tiện ích\" trong trình duyệt WebView 2 MB.",add:"Thêm",name:"Tên hồ sơ mới",pasteTitle:"Cài mã đã dán",defaultP:"Mặc định"}
 };
-/* ============================== state ============================== */
-var LS=window.localStorage;
-function g(k,d){try{var v=LS.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
-function s(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
-var nonce=Date.now();
-function cmd(action,payload){nonce++;document.cookie="mcmd="+nonce+":"+action+":"+encodeURIComponent(payload||"")+";path=/;max-age=31536000;SameSite=Lax";}
+/* ============ state (profile-prefixed localStorage) ============ */
+var LS=window.localStorage,P=0,PROFILES=[],ACTIVE=0;
+function g(k,d){try{var v=LS.getItem("p"+P+"_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function s(k,v){try{LS.setItem("p"+P+"_"+k,JSON.stringify(v))}catch(e){}}
+function gp(k,d){try{var v=LS.getItem("g_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sp(k,v){try{LS.setItem("g_"+k,JSON.stringify(v))}catch(e){}}
+/* ============ fast command channel (synchronous, no tick delay) ============ */
+var Q=[],busy=false,mid=0;
+function bridge(c,p){Q.push({c:c,p:p==null?"":String(p)});pump();}
+function pump(){if(busy||!Q.length)return;busy=true;var it=Q.shift();
+ try{location.href="madify://c/"+(++mid)+"?"+it.c+":"+encodeURIComponent(it.p);}catch(e){}
+ setTimeout(function(){busy=false;pump();},20);}
+/* large payloads (extension code) ride the cookie channel */
+var cnonce=Date.now();
+function cmd(action,payload){cnonce++;document.cookie="mcmd="+cnonce+":"+action+":"+encodeURIComponent(payload||"")+";path=/;max-age=31536000;SameSite=Lax";}
+function extUpload(code){
+ var enc=encodeURIComponent(code),chunks=[];
+ for(var i=0;i<enc.length;i+=1800)chunks.push(enc.slice(i,i+1800));
+ if(chunks.length>40){alert("Script too large");return;}
+ cmd("ext_data","s:"+chunks.length);
+ for(var j=0;j<chunks.length;j++)document.cookie="mc"+j+"="+chunks[j]+";path=/;max-age=3600;SameSite=Lax";
+}
 function resolve(v){
  v=v.trim();if(!v)return null;
  if(/^https?:\/\//i.test(v))return v;
  if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/\S*)?$/.test(v)&&!v.includes(" "))return "https://"+v;
- var eng=ENGINES.find(function(e){return e[0]===g("madify_engine","ddg")})||ENGINES[0];
+ var eng=ENGINES.find(function(e){return e[0]===g("engine","ddg")})||ENGINES[0];
  return eng[2]+encodeURIComponent(v);
 }
-/* ============================== i18n / theme ============================== */
-var lang=g("madify_lang","en");var T=I18N[lang]||I18N.en;
-function applyTheme(i){i=Math.max(0,Math.min(11,i|0));s("madify_theme",i);var t=THEMES[i],r=document.documentElement.style;
+/* ============ i18n / theme ============ */
+var lang=gp("lang_"+P,"en"),T=I18N.en;
+function tr(k){return T[k]||I18N.en[k]||"";}
+function applyTheme(i){
+ i=Math.max(0,Math.min(THEMES.length-1,i|0));sp("theme_"+P,i);var t=THEMES[i],r=document.documentElement.style;
  r.setProperty("--bg",t.bg);r.setProperty("--panel",t.panel);r.setProperty("--panel2",t.panel2);r.setProperty("--text",t.text);
  r.setProperty("--muted",t.muted);r.setProperty("--accent",t.accent);r.setProperty("--accent2",t.accent2);r.setProperty("--border",t.border);
- var hex=t.bg.replace("#","");cmd("theme",hex);}
-function applyLang(){T=I18N[lang]||I18N.en;document.documentElement.lang=lang;document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
- setText("t-newtab",T.newtab);setText("t-ember",T.ember);setText("t-translate",T.translate);setText("t-downloads",T.downloads);
- setText("t-settings",T.settings);setText("t-themes",T.themes);setText("t-language",T.language);setText("t-engine",T.engine);
- setText("t-misc",T.misc);setText("t-desktop",T.desktop);setText("t-pdnshelp",T.pdnsHelp);setText("t-cleardata",T.cleardata);
- omni.placeholder=T.ph;}
-function setText(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
-/* ============================== chrome API (from Rust) ============================== */
+ var lum=parseInt(t.bg.slice(1,3),16)>140;document.documentElement.style.colorScheme=lum?"light":"dark";
+ bridge("theme",t.bg.replace("#","")+(lum?":1":":0"));}
+function applyLang(){
+ T=I18N[lang]||I18N.en;document.documentElement.lang=lang;document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
+ var map={ "t-tabs":"tabs","t-newtab":"newtab","t-ember":"ember","t-actions":"actions","t-private":"private","t-bookmarks":"bookmarks","t-find":"find",
+ "t-translate":"translate","t-downloads":"downloads","t-settings":"settings","t-settings2":"settings","t-themes":"themes",
+ "t-language":"language","t-engine":"engine","t-extensions":"extensions","t-extensions2":"extensions","t-install":"install",
+ "t-store":"store","t-profiles":"profiles","t-profiles2":"profiles","t-wallpaper":"wallpaper","t-zoom":"zoom","t-misc":"misc",
+ "t-desktop":"desktop","t-night":"night","t-safe":"safe","t-cookies":"cookies","t-shred":"shred","t-clear":"clear",
+ "t-pdnshelp":"pdnsHelp","t-cleardata":"cleardata","t-about":"about","t-shields":"shields","t-blocked":"blocked",
+ "t-shsite":"shsite","t-shaggr":"aggr","t-shfp":"fp","t-shjs":"js","t-shhttps":"https","t-shclean":"clean","t-shdnt":"dnt",
+ "t-shhelp":"shhelp","t-profhelp":"profhelp","t-exthelp":"exthelp","t-bookmarks2":"bookmarks"};
+ for(var id in map){var e=document.getElementById(id);if(e)e.innerHTML=tr(map[id]);}
+ document.getElementById("profNameIn").placeholder=tr("name");
+ document.getElementById("findIn").placeholder=tr("find");
+ omni.placeholder=tr("ph");
+ var ab=document.getElementById("profAddBtn");if(ab)ab.textContent=tr("add");}
+/* ============ chrome API (pushed from Rust) ============ */
+var curUrl="",hist=[],SH={};
+var omni=document.getElementById("omni"),pill=document.getElementById("pill"),lockEl=document.getElementById("lock");
+var reloadBtn=document.getElementById("reloadBtn"),menuBtn=document.getElementById("menuBtn"),backBtn=document.getElementById("backBtn"),starBtn=document.getElementById("starBtn");
+var shChip=document.getElementById("shChip"),shChipN=document.getElementById("shChipN");
+var BLOCKED={t:0,td:0,site:0},EXTLIST=[];
+function renderProfileChip(){
+ var e=PROFILES.find(function(p){return p.id===ACTIVE});
+ var nm=e?(e.id===0&&e.n==="Default"?tr("defaultP"):e.n):tr("defaultP");
+ document.getElementById("profName").textContent=nm;
+ document.getElementById("profAv").textContent=(nm[0]||"P").toUpperCase();}
 window.Madify={
  setUrl:function(u){curUrl=u||"";var home=!u||u==="about:blank"||u.indexOf("home.madify.app")>=0;
    omni.value=home?"":u;
-   lockEl.innerHTML=home?"":(u.indexOf("https://")===0?SV.lock:SV.unlock);updTabs();
-   if(u&&!home)pushHist(u);},
+   lockEl.innerHTML=home?"":(u.indexOf("https://")===0?SV.lock:SV.unlock);
+   starBtn.classList.toggle("on",!home&&isBookmarked(u));
+   updTabs();if(u&&!home)pushHist(u);},
  setLoading:function(b){pill.classList.toggle("loading",!!b);reloadBtn.innerHTML=b?SV.stop:SV.refresh;},
- setCanBack:function(b){backBtn.style.display=b?"flex":"none";}
+ setCanBack:function(b){backBtn.style.display=b?"flex":"none";},
+ setBlocked:function(t,td,site){BLOCKED={t:t,td:td,site:site};
+   var home=!curUrl||curUrl.indexOf("home.madify.app")>=0;
+   shChipN.textContent=site>999?"1k+":String(site);
+   shChip.classList.toggle("on",!home&&site>0&&!SH.siteOff);
+   var e1=document.getElementById("shTotal");if(e1)e1.textContent=fmt(t);
+   var e2=document.getElementById("t-today");if(e2)e2.innerHTML=tr("today")+": <b>"+fmt(td)+"</b>";
+   var e3=document.getElementById("t-site");if(e3)e3.innerHTML=tr("site")+": <b>"+fmt(site)+"</b>";},
+ setProfiles:function(list,active){PROFILES=list||[];ACTIVE=active;
+   sp("p_active",active);
+   if(active!==P){P=active;lang=gp("lang_"+P,"en");applyLang();applyTheme(gp("theme_"+P,0));}
+   renderProfileChip();renderProfiles();},
+ setExt:function(list){EXTLIST=list||[];
+   document.getElementById("extCount").textContent=EXTLIST.length?EXTLIST.length+"":"";
+   renderExt();renderBI();},
+ setShieldState:function(f){SH=f||{};
+   sw("swSite",!SH.siteOff);sw("swAggr",SH.aggr);sw("swFp",SH.fp);sw("swJs",SH.siteJs);
+   sw("swHttps",SH.https);sw("swClean",SH.clean);sw("swDnt",SH.dnt);
+   sw("uaSwitch",g("ua",false));sw("nightSwitch",SH.night);sw("safeSwitch",SH.safe);
+   sw("cookieSwitch",SH.cookies);sw("shredSwitch",SH.shred);},
+ setFind:function(ord,tot){document.getElementById("findCnt").textContent=tot>0?((ord+1)+"/"+tot):(tot<0?"":(ord===0&&tot===0?"0":""));},
+ setPrivate:function(on){document.getElementById("privateState").textContent=on?tr("privateOn"):"";
+   document.getElementById("privateRow").style.color=on?"var(--accent2)":"";},
+ openPanel:function(name){showPanel(name);},
+ closePanel:function(fromBack){closePanel();}
 };
-/* ============================== bar ============================== */
-var omni=document.getElementById("omni"),pill=document.getElementById("pill"),lockEl=document.getElementById("lock");
-var reloadBtn=document.getElementById("reloadBtn"),menuBtn=document.getElementById("menuBtn"),backBtn=document.getElementById("backBtn");
-var curUrl="",hist=g("madify_hist",[]);
-function pushHist(u){hist=hist.filter(function(h){return h!==u});hist.unshift(u);hist=hist.slice(0,20);s("madify_hist",hist);fillSug();}
-function fillSug(){var dl=document.getElementById("sug");dl.innerHTML="";hist.slice(0,8).forEach(function(h){var o=document.createElement("option");o.value=h;dl.appendChild(o)});}
+function fmt(n){n=Number(n)||0;if(n>=1000000)return (n/1000000).toFixed(1)+"M";if(n>=10000)return Math.round(n/1000)+"k";return String(n);}
+/* ============ bar events ============ */
+var pillHistTimer=null;
 omni.addEventListener("keydown",function(ev){
- if(ev.key==="Enter"){var r=resolve(omni.value);if(r){omni.blur();cmd("navigate",r);}omni.blur();}
+ if(ev.key==="Enter"){var r=resolve(omni.value);if(r){omni.blur();openPanel(null);bridge("navigate",r);}omni.blur();}
 });
-reloadBtn.addEventListener("click",function(){cmd("reload");});
-backBtn.addEventListener("click",function(){cmd("back");});
-/* ============================== overlays ============================== */
-var drawer=document.getElementById("drawer"),settings=document.getElementById("settings"),overlay="bar";
-function showOverlay(which){
- overlay=which;drawer.classList.toggle("open",which==="menu");settings.classList.toggle("open",which==="settings");
- menuBtn.innerHTML=which==="bar"?SV.hamb:SV.close;
- cmd("height",which==="settings"?"settings":which==="menu"?"menu":"bar");
- if(which==="menu")renderTabs();
+reloadBtn.addEventListener("click",function(){bridge("reload");});
+backBtn.addEventListener("click",function(){bridge("back");});
+starBtn.addEventListener("click",function(){
+ if(!curUrl||curUrl.indexOf("home.madify.app")>=0)return;
+ var bms=g("bms",[]);var i=bms.findIndex(function(b){return b.u===curUrl});
+ if(i>=0){bms.splice(i,1);starBtn.classList.remove("on");}else{bms.unshift({u:curUrl,h:hostOf(curUrl)});starBtn.classList.add("on");}
+ s("bms",bms);});
+function hostOf(u){try{var a=document.createElement('a');a.href=u;return a.hostname;}catch(e){return u;}}
+/* ============ panel manager (the dropdown fix) ============ */
+var panels={menu:document.getElementById("p-menu"),shields:document.getElementById("p-shields"),
+ settings:document.getElementById("p-settings"),profiles:document.getElementById("p-profiles"),
+ ext:document.getElementById("p-ext"),bm:document.getElementById("p-bm"),find:document.getElementById("p-find")};
+var curPanel=null,closeTimer=null;
+function showPanel(name){
+ if(closeTimer){clearTimeout(closeTimer);closeTimer=null;}
+ for(var k in panels){panels[k].style.display="none";panels[k].classList.remove("open");}
+ var el=panels[name];if(!el){bridge("h","0");document.cookie="mpanel=0;path=/;max-age=31536000";curPanel=null;menuBtn.innerHTML=SV.hamb;return;}
+ curPanel=name;
+ // cap the scroll area with screen.height (NOT vh — the WebView viewport
+ // changes size when the panel opens, which would re-trigger layout)
+ var cap=Math.round(Math.min((window.screen.height||800)*0.74,760));
+ var pb=el.querySelector(".pbody");if(pb)pb.style.maxHeight=(cap-70)+"px";
+ // measure BEFORE the slide-in (panel is display:block but opacity 0)
+ el.style.display="block";
+ var total=56+el.offsetHeight+20; // bar + panel + margins
+ bridge("h",Math.round(total));
+ document.cookie="mpanel=1;path=/;max-age=31536000;SameSite=Lax";
+ menuBtn.innerHTML=name==="menu"?SV.close:SV.hamb;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add("open");});});
+ if(name==="menu")renderTabs();
+ if(name==="bm")renderBm();
+ if(name==="profiles")renderProfiles();
+ if(name==="ext"){renderExt();renderBI();}
 }
-menuBtn.addEventListener("click",function(){showOverlay(overlay==="bar"?"menu":"bar");});
-/* ============================== tabs ============================== */
-function updTabs(){var tabs=g("madify_tabs",[]);if(!tabs.length)tabs=[{u:""}];tabs[0].u=curUrl||"";s("madify_tabs",tabs);}
-function renderTabs(){var tabs=g("madify_tabs",[]);if(!tabs.length)tabs=[{u:curUrl||""}];tabs[0].u=curUrl||"";
+function openPanel(name){showPanel(name);}
+function closePanel(){
+ if(!curPanel)return;var el=panels[curPanel];curPanel=null;
+ if(el)el.classList.remove("open");
+ document.cookie="mpanel=0;path=/;max-age=31536000";
+ bridge("h","0");menuBtn.innerHTML=SV.hamb;
+ closeTimer=setTimeout(function(){for(var k in panels){panels[k].style.display="none";}closeTimer=null;},190);
+}
+document.querySelectorAll(".xclose").forEach(function(b){b.addEventListener("click",closePanel);});
+menuBtn.addEventListener("click",function(){curPanel?closePanel():showPanel("menu");});
+/* panel switch helpers */
+function toPanel(name){showPanel(name);}
+document.getElementById("settingsRow").addEventListener("click",function(){toPanel("settings");});
+document.getElementById("bookmarksRow").addEventListener("click",function(){toPanel("bm");});
+document.getElementById("findRow").addEventListener("click",function(){toPanel("find");setTimeout(function(){document.getElementById("findIn").focus();},250);});
+document.getElementById("profChip").addEventListener("click",function(){toPanel("profiles");});
+document.getElementById("profRow").addEventListener("click",function(){toPanel("profiles");});
+document.getElementById("extRow").addEventListener("click",function(){toPanel("ext");});
+document.getElementById("bgRow").addEventListener("click",function(){closePanel();bridge("ui","homebg");});
+shChip.addEventListener("click",function(){showPanel("shields");});
+/* ============ tabs ============ */
+function updTabs(){var tabs=g("tabs",[]);if(!tabs.length)tabs=[{u:""}];tabs[0].u=curUrl||"";s("tabs",tabs);}
+function renderTabs(){var tabs=g("tabs",[]);if(!tabs.length)tabs=[{u:curUrl||""}];tabs[0].u=curUrl||"";
  var tl=document.getElementById("tablist");tl.innerHTML="";
  tabs.forEach(function(t,i){var d=document.createElement("div");d.className="tabrow"+(i===0?" cur":"");
- var tx=document.createElement("span");tx.className="tx";var host=t.u?t.u.replace(/^https?:\/\//,"").split("/")[0]:T.home;
- tx.textContent=host||T.home;var cl=document.createElement("span");cl.className="cl";cl.innerHTML=SV.close;
- cl.addEventListener("click",function(ev){ev.stopPropagation();tabs.splice(i,1);if(!tabs.length)tabs=[{u:""}];s("madify_tabs",tabs);renderTabs();});
- d.appendChild(tx);d.appendChild(cl);d.addEventListener("click",function(){showOverlay("bar");cmd("navigate",t.u||"https://home.madify.app/");});
+ var tx=document.createElement("span");tx.className="tx";var host=t.u?hostOf(t.u):tr("home");
+ tx.textContent=host||tr("home");var cl=document.createElement("span");cl.className="cl";cl.innerHTML=SV.close;
+ cl.addEventListener("click",function(ev){ev.stopPropagation();tabs.splice(i,1);if(!tabs.length)tabs=[{u:""}];s("tabs",tabs);renderTabs();});
+ d.appendChild(tx);d.appendChild(cl);d.addEventListener("click",function(){closePanel();bridge("navigate",t.u||"https://home.madify.app/");});
  tl.appendChild(d);});}
-document.getElementById("newTabBtn").addEventListener("click",function(){var tabs=g("madify_tabs",[]);tabs.push({u:""});s("madify_tabs",tabs);showOverlay("bar");cmd("newtab");});
-/* ============================== ember ============================== */
+document.getElementById("newTabBtn").addEventListener("click",function(){var tabs=g("tabs",[]);tabs.push({u:""});s("tabs",tabs);closePanel();bridge("newtab");});
+/* ============ shields panel ============ */
+function sw(id,on){var e=document.getElementById(id);if(e)e.classList.toggle("on",!!on);}
+function bindSwitch(id,fn){var e=document.getElementById(id);if(e)e.addEventListener("click",function(){fn(!e.classList.contains("on"));});}
+bindSwitch("swSite",function(on){bridge("site_on",on?"1":"0");});
+bindSwitch("swAggr",function(on){bridge("flag","aggr:"+(on?"1":"0"));});
+bindSwitch("swFp",function(on){bridge("flag","fp:"+(on?"1":"0"));});
+bindSwitch("swJs",function(on){bridge("site_js",on?"1":"0");});
+bindSwitch("swHttps",function(on){bridge("flag","https:"+(on?"1":"0"));});
+bindSwitch("swClean",function(on){bridge("flag","cleanurl:"+(on?"1":"0"));});
+bindSwitch("swDnt",function(on){bridge("flag","dnt:"+(on?"1":"0"));});
+/* ============ bookmarks ============ */
+function isBookmarked(u){return g("bms",[]).some(function(b){return b.u===u});}
+function renderBm(){var list=document.getElementById("bmList");list.innerHTML="";var bms=g("bms",[]);
+ if(!bms.length){list.innerHTML='<div class="empt">'+tr("bookmarks")+'</div>';return;}
+ bms.forEach(function(b,i){var d=document.createElement("div");d.className="bmrow";
+ var tx=document.createElement("span");tx.className="bu";tx.textContent=b.h||b.u;
+ var cl=document.createElement("span");cl.className="cl";cl.innerHTML=SV.trash;
+ cl.addEventListener("click",function(ev){ev.stopPropagation();bms.splice(i,1);s("bms",bms);renderBm();});
+ d.appendChild(tx);d.appendChild(cl);d.addEventListener("click",function(){closePanel();bridge("navigate",b.u);});
+ list.appendChild(d);});}
+/* ============ find bar ============ */
+var findIn=document.getElementById("findIn"),findTimer=null;
+findIn.addEventListener("input",function(){clearTimeout(findTimer);findTimer=setTimeout(function(){bridge("find",findIn.value);},350);});
+document.getElementById("findNext").addEventListener("click",function(){bridge("findn","1");});
+document.getElementById("findPrev").addEventListener("click",function(){bridge("findn","0");});
+document.getElementById("findClose").addEventListener("click",function(){bridge("findclose");closePanel();});
+/* ============ ember ============ */
 var emberUntil=0,emberTimer=null;
-document.getElementById("emberRow").addEventListener("click",function(){var o=document.getElementById("emberOpts");o.hidden=!o.hidden;});
+document.getElementById("emberRow").addEventListener("click",function(){var o=document.getElementById("emberOpts");o.hidden=!o.hidden;showPanel("menu");});
 document.getElementById("emberOpts").addEventListener("click",function(ev){var b=ev.target;if(!b.dataset.min)return;
- emberUntil=Date.now()+parseInt(b.dataset.min,10)*60000;showOverlay("bar");startEmber();});
+ emberUntil=Date.now()+parseInt(b.dataset.min,10)*60000;closePanel();startEmber();});
 function startEmber(){if(emberTimer)clearInterval(emberTimer);var badge=document.getElementById("emberBadge");badge.hidden=false;badge.classList.add("on");
  emberTimer=setInterval(function(){var left=emberUntil-Date.now();
- if(left<=0){clearInterval(emberTimer);emberTimer=null;badge.hidden=true;badge.classList.remove("on");cmd("ember_close");return;}
+ if(left<=0){clearInterval(emberTimer);emberTimer=null;badge.hidden=true;badge.classList.remove("on");bridge("ember_close");return;}
  var m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);badge.innerHTML=SV.flame+'<span>'+m+":"+(sec<10?"0":"")+sec+'</span>';},1000);}
-/* ============================== actions ============================== */
-document.getElementById("translateRow").addEventListener("click",function(){showOverlay("bar");cmd("translate",lang==="zh"?"zh-CN":lang);});
-document.getElementById("downloadsRow").addEventListener("click",function(){showOverlay("bar");cmd("downloads");});
-document.getElementById("settingsRow").addEventListener("click",function(){showOverlay("settings");});
-document.getElementById("clearBtn").addEventListener("click",function(){showOverlay("bar");cmd("ember_close");});
-/* ============================== settings ============================== */
+var prevEmber=g("ember",0);if(prevEmber>Date.now()){emberUntil=prevEmber;startEmber();}
+function saveEmber(){s("ember",emberUntil);}
+document.getElementById("emberOpts").addEventListener("click",saveEmber);
+/* ============ private / actions ============ */
+bindSwitch("uaSwitch",function(on){s("ua",on);bridge("ua",on?"1":"0");});
+document.getElementById("privateRow").addEventListener("click",function(){closePanel();bridge("private",document.getElementById("privateState").textContent? "0":"1");});
+document.getElementById("translateRow").addEventListener("click",function(){closePanel();bridge("translate",lang==="zh"?"zh-CN":lang);});
+document.getElementById("downloadsRow").addEventListener("click",function(){closePanel();bridge("downloads");});
+document.getElementById("clearBtn").addEventListener("click",function(){closePanel();bridge("ember_close");});
+/* ============ settings: theme grid / lang / engine / zoom ============ */
 var tg=document.getElementById("themeGrid");THEMES.forEach(function(t,i){var d=document.createElement("div");d.className="sw";
  d.style.background=t.bg;d.textContent=t.n;
  var lum=parseInt(t.bg.slice(1,3),16)>140;d.style.color=lum?"#333":"#eee";
  d.addEventListener("click",function(){applyTheme(i);markTheme();});tg.appendChild(d);});
-function markTheme(){var cur=g("madify_theme",0);var kids=tg.children;for(var i=0;i<kids.length;i++)kids[i].classList.toggle("sel",i===cur);}
+function markTheme(){var cur=gp("theme_"+P,0);var kids=tg.children;for(var i=0;i<kids.length;i++)kids[i].classList.toggle("sel",i===cur);}
 var langSel=document.getElementById("langSel");LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];langSel.appendChild(o);});
-langSel.value=lang;langSel.addEventListener("change",function(){lang=langSel.value;s("madify_lang",lang);applyLang();});
+langSel.value=lang;langSel.addEventListener("change",function(){lang=langSel.value;sp("lang_"+P,lang);applyLang();});
 var engineSel=document.getElementById("engineSel");ENGINES.forEach(function(e){var o=document.createElement("option");o.value=e[0];o.textContent=e[1];engineSel.appendChild(o);});
-engineSel.value=g("madify_engine","ddg");engineSel.addEventListener("change",function(){s("madify_engine",engineSel.value);});
-var uaSwitch=document.getElementById("uaSwitch");uaSwitch.classList.toggle("on",g("madify_ua",false));
-uaSwitch.addEventListener("click",function(){var on=!uaSwitch.classList.contains("on");uaSwitch.classList.toggle("on",on);s("madify_ua",on);cmd("ua",on?"1":"0");});
-/* ============================== boot ============================== */
-applyTheme(g("madify_theme",0));applyLang();fillSug();markTheme();
-cmd("theme",THEMES[g("madify_theme",0)].bg.replace("#",""));
+engineSel.value=g("engine","ddg");engineSel.addEventListener("change",function(){s("engine",engineSel.value);});
+var TZ=[80,90,100,110,125,140,160];
+function setTz(v){s("tz",v);bridge("tz",v);document.getElementById("tzVal").textContent=v+"%";}
+document.getElementById("tzMinus").addEventListener("click",function(){var cur=g("tz",100);var i=TZ.indexOf(cur);i=Math.max(0,(i<0?2:i)-1);setTz(TZ[i]);});
+document.getElementById("tzPlus").addEventListener("click",function(){var cur=g("tz",100);var i=TZ.indexOf(cur);i=Math.min(TZ.length-1,(i<0?2:i)+1);setTz(TZ[i]);});
+bindSwitch("nightSwitch",function(on){bridge("flag","night:"+(on?"1":"0"));});
+bindSwitch("safeSwitch",function(on){bridge("flag","safe:"+(on?"1":"0"));});
+bindSwitch("cookieSwitch",function(on){bridge("flag","cookies:"+(on?"1":"0"));});
+bindSwitch("shredSwitch",function(on){bridge("flag","shred:"+(on?"1":"0"));});
+document.querySelectorAll("#cHist,#cCache,#cCook,#cAll").forEach(function(b){b.addEventListener("click",function(){bridge("clear",b.getAttribute("data-w"));});});
+/* ============ profiles UI ============ */
+function renderProfiles(){
+ var list=document.getElementById("profList");list.innerHTML="";
+ var src=PROFILES.length?PROFILES:[{id:0,n:"Default"}];
+ src.forEach(function(p){
+ var d=document.createElement("div");d.className="profrow";
+ var nm=p.id===0&&p.n==="Default"?tr("defaultP"):p.n;
+ var av=document.createElement("span");av.className="av";av.textContent=(nm[0]||"P").toUpperCase();
+ var pn=document.createElement("span");pn.className="pn";pn.textContent=nm;
+ var rgt=document.createElement("span");rgt.className="mini2";
+ if(p.id===ACTIVE){var act=document.createElement("span");act.className="act";act.style.marginRight="4px";act.innerHTML=SV.check;rgt.appendChild(act);}
+ if(p.id!==0){var ed=document.createElement("button");ed.className="ibtn";ed.style.width="26px";ed.style.height="26px";ed.innerHTML=SV.edit;
+   ed.addEventListener("click",function(ev){ev.stopPropagation();var nn=prompt(tr("name"),nm);if(nn){bridge("prename",p.id+":"+nn);p.n=nn;renderProfiles();renderProfileChip();}});rgt.appendChild(ed);
+   var del=document.createElement("button");del.className="ibtn";del.style.width="26px";del.innerHTML=SV.trash;
+   del.addEventListener("click",function(ev){ev.stopPropagation();bridge("pdel",String(p.id));});rgt.appendChild(del);}
+ d.appendChild(av);d.appendChild(pn);d.appendChild(rgt);
+ d.addEventListener("click",function(){sp("p_active",p.id);P=p.id;closePanel();bridge("pswitch",String(p.id));});
+ list.appendChild(d);});
+ document.getElementById("profCount").textContent=src.length>1?src.length+"":"";}
+document.getElementById("profAddBtn").addEventListener("click",function(){
+ var nm=document.getElementById("profNameIn").value.trim();if(!nm)return;
+ document.getElementById("profNameIn").value="";bridge("padd",nm);});
+/* ============ extensions UI ============ */
+function renderExt(){
+ var list=document.getElementById("extList");list.innerHTML="";
+ if(!EXTLIST.length){list.innerHTML='<div class="empt">0</div>';return;}
+ EXTLIST.forEach(function(x){
+ var d=document.createElement("div");d.className="extrow";
+ var en=document.createElement("div");en.className="en";
+ var t=document.createElement("div");t.className="t";t.textContent=x.n;
+ var dd=document.createElement("div");dd.className="d";dd.textContent=(x.v?"v"+x.v+" — ":"")+(x.d||"");
+ en.appendChild(t);en.appendChild(dd);
+ var tg=document.createElement("div");tg.className="switch"+(x.on?" on":"");
+ tg.addEventListener("click",function(ev){ev.stopPropagation();x.on=!x.on;tg.classList.toggle("on",x.on);bridge("exton",x.i+":"+(x.on?"1":"0"));});
+ var del=document.createElement("button");del.className="ibtn";del.style.width="26px";del.innerHTML=SV.trash;
+ del.addEventListener("click",function(ev){ev.stopPropagation();bridge("extrm",x.i);});
+ d.appendChild(en);d.appendChild(tg);d.appendChild(del);list.appendChild(d);});}
+var BUILTIN_IDS={};
+function renderBI(){
+ var list=document.getElementById("biList");if(!list)return;list.innerHTML="";
+ var names=[["Video Speed Control","S/D keys: slow down / speed up any video, R resets"],["Expand All","Auto-clicks every read-more and expands clamped text"],["Dark Web","Forces a clean dark palette on any site"]];
+ names.forEach(function(b,i){
+ var installed=EXTLIST.some(function(x){return x.n===b[0]});
+ var d=document.createElement("div");d.className="extrow";
+ var en=document.createElement("div");en.className="en";
+ var t=document.createElement("div");t.className="t";t.textContent=b[0];
+ var dd=document.createElement("div");dd.className="d";dd.textContent=b[1];
+ en.appendChild(t);en.appendChild(dd);
+ var btn=document.createElement("button");btn.className="btn";btn.style.margin="0";btn.style.width="auto";btn.style.padding="0 14px";
+ btn.textContent=installed?"✓":tr("install");
+ btn.addEventListener("click",function(){if(!installed)bridge("extbi","bi-"+i);});
+ d.appendChild(en);d.appendChild(btn);list.appendChild(d);});}
+document.getElementById("extUrlBtn").addEventListener("click",function(){
+ var u=document.getElementById("extUrl").value.trim();if(!u)return;
+ fetch(u).then(function(r){return r.text()}).then(function(code){
+   extUpload(code);toast(tr("install")+"…");
+ }).catch(function(e){alert("CORS/download failed: "+e);});});
+document.getElementById("extPasteBtn").addEventListener("click",function(){
+ var code=document.getElementById("extCode").value;if(!code.trim())return;
+ extUpload(code);document.getElementById("extCode").value="";toast(tr("install")+"…");});
+function toast(m){var t=document.createElement("div");t.textContent=m;
+ t.style.cssText="position:fixed;z-index:99;left:50%;bottom:12%;transform:translateX(-50%);background:var(--panel2);color:var(--text);font-size:12.5px;padding:8px 14px;border-radius:12px;border:1px solid var(--border)";
+ document.body.appendChild(t);setTimeout(function(){t.remove()},2200);}
+/* ============ suggestions ============ */
+function pushHist(u){hist=g("hist",[]);hist=hist.filter(function(h){return h!==u});hist.unshift(u);hist=hist.slice(0,20);s("hist",hist);fillSug();}
+function fillSug(){var dl=document.getElementById("sug");dl.innerHTML="";g("hist",[]).slice(0,8).forEach(function(h){var o=document.createElement("option");o.value=h;dl.appendChild(o)});}
+/* ============ boot ============ */
+P=gp("p_active",0);ACTIVE=P;
+lang=gp("lang_"+P,"en");
+applyTheme(gp("theme_"+P,0));applyLang();fillSug();markTheme();
+setTz(g("tz",100));
+bridge("hello","");
 </script>
 </body>
 </html>

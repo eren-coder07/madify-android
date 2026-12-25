@@ -5,6 +5,7 @@
 
 mod adblock;
 mod browser;
+mod ext;
 mod jnihelp;
 mod state;
 
@@ -109,7 +110,8 @@ pub extern "system" fn Java_io_github_madriztra_madify_MadifyWebViewClient_onPag
     env: *mut JNIEnv,
     _thiz: jobject,
     _webview: jobject,
-    _url: jobject,
+    url: jobject,
 ) {
-    browser::on_page_finished(env);
+    let url = unsafe { jnihelp::to_rust(env, url).unwrap_or_default() };
+    browser::on_page_finished(env, &url);
 }

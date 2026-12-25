@@ -16,8 +16,8 @@ cd "$(dirname "$0")"
 
 APP_ID="io.github.madriztra.madify"
 APP_NAME="Madify"
-VERSION_NAME="2.0.0"
-VERSION_CODE="2"
+VERSION_NAME="3.0.0"
+VERSION_CODE="3"
 ABI="${1:-arm64}"
 
 detect() { # <local-path> <env-name> <description>
@@ -65,20 +65,21 @@ for TGT in $ABIS; do
 done
 
 # ---------------------------------------------------------------- 2. shim ---
-echo ">> compiling generated JNI shim (javac -> d8)"
+echo ">> compiling generated JNI shim (javac -> d8, incl. androidx.webkit for profiles)"
 SHIM_DIR=$(find target -path "*build/madify*/out/shim" -type d 2>/dev/null | grep release | tail -1)
 [ -n "$SHIM_DIR" ] || { echo "error: shim not found (run cargo build first)" >&2; exit 1; }
 mkdir -p "$OUT/classes"
 find "$SHIM_DIR" -name '*.java' > "$OUT/shim.sources"
 javac --release 8 -cp "$ANDROID_JAR" -d "$OUT/classes" @"$OUT/shim.sources" 2>/dev/null \
   || javac -source 8 -target 8 -cp "$ANDROID_JAR" -d "$OUT/classes" @"$OUT/shim.sources"
-"$BT_DIR/d8" --release --lib "$ANDROID_JAR" --output "$OUT" --min-api $API $(find "$OUT/classes" -name '*.class')
+"$BT_DIR/d8" --release --lib "$ANDROID_JAR" --output "$OUT" --min-api $API \
+  libs/webkit-classes.jar $(find "$OUT/classes" -name '*.class')
 
 # ----------------------------------------------------------------- 3. apk ---
 echo ">> aapt2 package"
 "$BT_DIR/aapt2" compile --dir res -o "$OUT/res.zip"
 "$BT_DIR/aapt2" link -o "$OUT/base.apk" -I "$ANDROID_JAR" --manifest AndroidManifest.xml \
-  -R "$OUT/res.zip" \
+  -R "$OUT/res.zip" -A assets \
   --min-sdk-version $API --target-sdk-version 34 \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
   --auto-add-overlay
@@ -100,7 +101,8 @@ for J in $JNIS; do
 done
 
 # ---------------------------------------------------------------- 4. sign ---
-KS="$OUT/madify.keystore"
+KS="keystore/madify.keystore"
+mkdir -p keystore
 if [ ! -f "$KS" ]; then
   echo ">> generating release keystore"
   keytool -genkeypair -keystore "$KS" -alias madify -keyalg RSA -keysize 2048 -validity 10000 \

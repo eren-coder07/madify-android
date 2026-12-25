@@ -199,6 +199,50 @@ pub unsafe fn call_static_obj(env: Env, class: &str, name: &str, sig: &str, args
     r
 }
 
+pub unsafe fn call_static_bool(env: Env, class: &str, name: &str, sig: &str, args: &[jvalue]) -> bool {
+    let cls = find_class(env, class);
+    if cls.is_null() {
+        return false;
+    }
+    let mid = (vf(env).GetStaticMethodID.unwrap())(env, cls, cs(name).as_ptr(), cs(sig).as_ptr());
+    if mid.is_null() {
+        check_ex(env, name);
+        return false;
+    }
+    let r = (vf(env).CallStaticBooleanMethodA.unwrap())(env, cls, mid, args.as_ptr());
+    check_ex(env, name);
+    r != 0
+}
+
+pub unsafe fn call_static_void(env: Env, class: &str, name: &str, sig: &str, args: &[jvalue]) {
+    let cls = find_class(env, class);
+    if cls.is_null() {
+        return;
+    }
+    let mid = (vf(env).GetStaticMethodID.unwrap())(env, cls, cs(name).as_ptr(), cs(sig).as_ptr());
+    if mid.is_null() {
+        check_ex(env, name);
+        return;
+    }
+    (vf(env).CallStaticVoidMethodA.unwrap())(env, cls, mid, args.as_ptr());
+    check_ex(env, name);
+}
+
+pub unsafe fn get_static_i32(env: Env, class: &str, name: &str) -> i32 {
+    let cls = find_class(env, class);
+    if cls.is_null() {
+        return 0;
+    }
+    let fid = (vf(env).GetStaticFieldID.unwrap())(env, cls, cs(name).as_ptr(), b"I\0".as_ptr() as *const c_char);
+    if fid.is_null() {
+        check_ex(env, name);
+        return 0;
+    }
+    let r = (vf(env).GetStaticIntField.unwrap())(env, cls, fid);
+    check_ex(env, name);
+    r
+}
+
 // ---------------------------------------------------------------------------
 // fields
 // ---------------------------------------------------------------------------
@@ -295,6 +339,13 @@ pub unsafe fn global_ref(env: Env, obj: jobject) -> G {
         (vf(env).NewGlobalRef.unwrap())(env, obj as jclass) as jobject
     };
     G(r)
+}
+
+/// Release a global reference (for pooled / destroyed WebViews).
+pub unsafe fn del_global(env: Env, g: &G) {
+    if !g.0.is_null() {
+        (vf(env).DeleteGlobalRef.unwrap())(env, g.0 as jclass);
+    }
 }
 
 /// Evaluate JavaScript in a WebView (fire and forget).
