@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_search_hint">Cari di web atau ketik alamat</string>
+    <string name="home_ember_tab">Tab Ember</string>
+    <string name="home_wallpaper">Wallpaper</string>
+    <string name="greeting_morning">Selamat pagi</string>
+    <string name="greeting_afternoon">Selamat siang</string>
+    <string name="greeting_evening">Selamat sore</string>
+    <string name="greeting_night">Selamat malam</string>
+
+    <string name="toolbar_new_tab">Tab baru</string>
+    <string name="toolbar_ember_tab">Tab Ember</string>
+    <string name="toolbar_add_bookmark">Tandai halaman ini</string>
+    <string name="toolbar_bookmarks">Bookmark</string>
+    <string name="toolbar_history">Riwayat</string>
+    <string name="toolbar_downloads">Unduhan</string>
+    <string name="toolbar_find">Cari di halaman</string>
+    <string name="toolbar_translate">Terjemahkan halaman</string>
+    <string name="toolbar_zoom">Zoom halaman</string>
+    <string name="toolbar_settings">Pengaturan</string>
+    <string name="menu_close_all">Tutup semua tab</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_forward">Maju</string>
+    <string name="cd_reload">Muat ulang</string>
+    <string name="cd_home">Beranda</string>
+    <string name="cd_menu">Menu</string>
+
+    <string name="tabs_title">Tab</string>
+    <string name="tabs_new">Tab baru</string>
+    <string name="tabs_empty">Belum ada tab</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="settings_themes">Tema</string>
+    <string name="settings_mode_dark">Gelap</string>
+    <string name="settings_mode_light">Terang</string>
+    <string name="settings_mode_amoled">AMOLED</string>
+    <string name="settings_wallpaper">Wallpaper halaman beranda</string>
+    <string name="settings_wallpaper_custom">Gambar sendiri</string>
+    <string name="settings_interface_scale">Ukuran antarmuka</string>
+    <string name="settings_compact">Tata letak ringkas</string>
+    <string name="settings_home">Halaman beranda</string>
+    <string name="settings_show_clock">Jam</string>
+    <string name="settings_show_greeting">Sapaan dan tanggal</string>
+    <string name="settings_show_shortcuts">Tile pintasan</string>
+    <string name="settings_show_bottom">Tombol bawah</string>
+    <string name="settings_clock_24h">Jam 24 jam</string>
+
+    <string name="settings_performance">Performa</string>
+    <string name="settings_memory_limit">Batas memori</string>
+    <string name="settings_memory_off">Mati</string>
+    <string name="settings_memory_current">Sedang dipakai: %1$d MB dari %2$d MB</string>
+    <string name="settings_sleep_now">Tidurkan semua tab latar belakang</string>
+    <string name="settings_never_sleep">Situs yang tidak pernah tidur</string>
+    <string name="settings_never_sleep_hint">Satu host per baris, mis. music.example.com</string>
+
+    <string name="settings_privacy">Privasi</string>
+    <string name="settings_adblock">Pemblokir iklan dan pelacak</string>
+    <string name="settings_adblock_desc">Memblokir jaringan iklan dan pelacak umum, serta menyembunyikan iklan YouTube dan Spotify</string>
+    <string name="settings_dnt">Kirim Do Not Track</string>
+    <string name="settings_darken">Gelapkan situs web</string>
+    <string name="settings_autoplay">Hentikan autoplay</string>
+    <string name="settings_clear_history">Hapus riwayat</string>
+    <string name="settings_clear_cookies">Hapus cookie</string>
+    <string name="settings_clear_cache">Hapus cache</string>
+    <string name="confirm_clear">Ini menghapus data di perangkat ini dan tidak bisa dibatalkan.</string>
+
+    <string name="settings_dns">DNS terenkripsi</string>
+    <string name="settings_dns_desc">Berlaku untuk unduhan dan media Madify sendiri. Halaman web mengikuti Private DNS sistem Anda.</string>
+    <string name="settings_dns_custom">URL server khusus</string>
+    <string name="settings_dns_system_hint">Tips: Setelan Android → Jaringan → Private DNS mengaktifkan enkripsi menyeluruh.</string>
+    <string name="settings_open_private_dns">Buka setelan Android</string>
+
+    <string name="settings_general">Umum</string>
+    <string name="settings_search_engine">Mesin pencari</string>
+    <string name="settings_session_restore">Pulihkan tab saat mulai</string>
+    <string name="settings_ember_minutes">Umur tab Ember</string>
+    <string name="settings_min">%1$d menit</string>
+    <string name="settings_update_check">Periksa pembaruan</string>
+
+    <string name="settings_about">Tentang</string>
+    <string name="settings_version">Versi</string>
+    <string name="settings_made_by">Port Kotlin dari Madify, browser ringan untuk Windows karya madriztra.</string>
+    <string name="settings_open_original">Buka Madify asli</string>
+    <string name="settings_star">Bintangi proyek ini di GitHub</string>
+
+    <string name="lists_empty_bookmarks">Belum ada bookmark</string>
+    <string name="lists_empty_history">Belum ada riwayat</string>
+    <string name="lists_empty_downloads">Belum ada unduhan</string>
+    <string name="downloads_paused">Dijeda</string>
+    <string name="downloads_done">Selesai</string>
+    <string name="downloads_failed">Gagal</string>
+    <string name="downloads_open">Buka</string>
+    <string name="downloads_delete">Hapus</string>
+
+    <string name="ember_dialog_title">Tab Ember</string>
+    <string name="ember_dialog_text">Tab pribadi yang membakar dirinya, riwayatnya, dan cookie-nya setelah:</string>
+    <string name="translate_dialog_title">Terjemahkan halaman</string>
+    <string name="translate_dialog_note">Teks halaman hanya dikirim ke Google Translate saat Anda memakai ini.</string>
+    <string name="zoom_dialog_title">Zoom halaman</string>
+    <string name="zoom_current">Zoom untuk %1$s</string>
+    <string name="toast_bookmarked">Ditandai</string>
+    <string name="toast_bookmark_removed">Bookmark dihapus</string>
+    <string name="toast_slept">%1$d tab tertidur</string>
+    <string name="toast_burned">Tab Ember dibakar</string>
+    <string name="update_available">Pembaruan tersedia: %1$s</string>
+    <string name="cr_blocked">%1$d iklan diblokir</string>
+    <string name="find_hint">Cari di halaman</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="close">Tutup</string>
+    <string name="save">Simpan</string>
+</resources>

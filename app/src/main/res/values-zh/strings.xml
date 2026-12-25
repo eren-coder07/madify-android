@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_search_hint">搜索网页或输入地址</string>
+    <string name="home_ember_tab">余烬标签页</string>
+    <string name="home_wallpaper">壁纸</string>
+    <string name="greeting_morning">早上好</string>
+    <string name="greeting_afternoon">下午好</string>
+    <string name="greeting_evening">晚上好</string>
+    <string name="greeting_night">夜深了</string>
+
+    <string name="toolbar_new_tab">新标签页</string>
+    <string name="toolbar_ember_tab">余烬标签页</string>
+    <string name="toolbar_add_bookmark">收藏此页</string>
+    <string name="toolbar_bookmarks">书签</string>
+    <string name="toolbar_history">历史记录</string>
+    <string name="toolbar_downloads">下载</string>
+    <string name="toolbar_find">在页面中查找</string>
+    <string name="toolbar_translate">翻译页面</string>
+    <string name="toolbar_zoom">页面缩放</string>
+    <string name="toolbar_settings">设置</string>
+    <string name="menu_close_all">关闭全部标签页</string>
+    <string name="cd_back">后退</string>
+    <string name="cd_forward">前进</string>
+    <string name="cd_reload">刷新</string>
+    <string name="cd_home">主页</string>
+    <string name="cd_menu">菜单</string>
+
+    <string name="tabs_title">标签页</string>
+    <string name="tabs_new">新标签页</string>
+    <string name="tabs_empty">还没有标签页</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_themes">主题</string>
+    <string name="settings_mode_dark">深色</string>
+    <string name="settings_mode_light">浅色</string>
+    <string name="settings_mode_amoled">AMOLED</string>
+    <string name="settings_wallpaper">主页壁纸</string>
+    <string name="settings_wallpaper_custom">自定义图片</string>
+    <string name="settings_interface_scale">界面大小</string>
+    <string name="settings_compact">紧凑布局</string>
+    <string name="settings_home">主页</string>
+    <string name="settings_show_clock">时钟</string>
+    <string name="settings_show_greeting">问候与日期</string>
+    <string name="settings_show_shortcuts">快捷方式</string>
+    <string name="settings_show_bottom">底部按钮</string>
+    <string name="settings_clock_24h">24 小时制</string>
+
+    <string name="settings_performance">性能</string>
+    <string name="settings_memory_limit">内存上限</string>
+    <string name="settings_memory_off">关闭</string>
+    <string name="settings_memory_current">当前占用：%1$d MB / %2$d MB</string>
+    <string name="settings_sleep_now">休眠所有后台标签页</string>
+    <string name="settings_never_sleep">永不休眠的网站</string>
+    <string name="settings_never_sleep_hint">每行一个主机名，如 music.example.com</string>
+
+    <string name="settings_privacy">隐私</string>
+    <string name="settings_adblock">拦截广告和跟踪器</string>
+    <string name="settings_adblock_desc">拦截常见广告网络和跟踪器，并隐藏 YouTube 和 Spotify 广告</string>
+    <string name="settings_dnt">发送 Do Not Track</string>
+    <string name="settings_darken">调暗网站</string>
+    <string name="settings_autoplay">阻止自动播放</string>
+    <string name="settings_clear_history">清除历史记录</string>
+    <string name="settings_clear_cookies">清除 Cookie</string>
+    <string name="settings_clear_cache">清除缓存</string>
+    <string name="confirm_clear">这会删除本设备上的数据，且无法撤销。</string>
+
+    <string name="settings_dns">加密 DNS</string>
+    <string name="settings_dns_desc">适用于 Madify 自身的下载与媒体。网页遵循系统的私人 DNS 设置。</string>
+    <string name="settings_dns_custom">自定义服务器地址</string>
+    <string name="settings_dns_system_hint">提示：安卓设置 → 网络 → 私人 DNS 可开启系统级加密。</string>
+    <string name="settings_open_private_dns">打开安卓设置</string>
+
+    <string name="settings_general">通用</string>
+    <string name="settings_search_engine">搜索引擎</string>
+    <string name="settings_session_restore">启动时恢复标签页</string>
+    <string name="settings_ember_minutes">余烬标签页存活时间</string>
+    <string name="settings_min">%1$d 分钟</string>
+    <string name="settings_update_check">检查更新</string>
+
+    <string name="settings_about">关于</string>
+    <string name="settings_version">版本</string>
+    <string name="settings_made_by">Madify 的 Kotlin 移植版，原版为 madriztra 开发的 Windows 轻量浏览器。</string>
+    <string name="settings_open_original">打开原版 Madify</string>
+    <string name="settings_star">在 GitHub 上给本项目点星</string>
+
+    <string name="lists_empty_bookmarks">还没有书签</string>
+    <string name="lists_empty_history">还没有历史记录</string>
+    <string name="lists_empty_downloads">还没有下载</string>
+    <string name="downloads_paused">已暂停</string>
+    <string name="downloads_done">已完成</string>
+    <string name="downloads_failed">失败</string>
+    <string name="downloads_open">打开</string>
+    <string name="downloads_delete">删除</string>
+
+    <string name="ember_dialog_title">余烬标签页</string>
+    <string name="ember_dialog_text">私密标签页将在以下时间后烧毁自身、历史记录和 Cookie：</string>
+    <string name="translate_dialog_title">翻译页面</string>
+    <string name="translate_dialog_note">只有在你使用翻译时，页面文本才会发送给 Google 翻译。</string>
+    <string name="zoom_dialog_title">页面缩放</string>
+    <string name="zoom_current">%1$s 的缩放</string>
+    <string name="toast_bookmarked">已收藏</string>
+    <string name="toast_bookmark_removed">已移除书签</string>
+    <string name="toast_slept">%1$d 个标签页已休眠</string>
+    <string name="toast_burned">余烬标签页已烧毁</string>
+    <string name="update_available">有可用更新：%1$s</string>
+    <string name="cr_blocked">已拦截 %1$d 个广告</string>
+    <string name="find_hint">在页面中查找</string>
+
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="close">关闭</string>
+    <string name="save">保存</string>
+</resources>

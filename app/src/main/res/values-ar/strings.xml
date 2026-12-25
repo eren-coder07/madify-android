@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_search_hint">ابحث في الويب أو اكتب عنوانًا</string>
+    <string name="home_ember_tab">علامة جمر</string>
+    <string name="home_wallpaper">الخلفية</string>
+    <string name="greeting_morning">صباح الخير</string>
+    <string name="greeting_afternoon">مساء الخير</string>
+    <string name="greeting_evening">مساء الخير</string>
+    <string name="greeting_night">ليلة سعيدة</string>
+
+    <string name="toolbar_new_tab">علامة جديدة</string>
+    <string name="toolbar_ember_tab">علامة جمر</string>
+    <string name="toolbar_add_bookmark">أضف هذه الصفحة إلى المفضلة</string>
+    <string name="toolbar_bookmarks">المفضلة</string>
+    <string name="toolbar_history">السجل</string>
+    <string name="toolbar_downloads">التنزيلات</string>
+    <string name="toolbar_find">بحث في الصفحة</string>
+    <string name="toolbar_translate">ترجمة الصفحة</string>
+    <string name="toolbar_zoom">تكبير الصفحة</string>
+    <string name="toolbar_settings">الإعدادات</string>
+    <string name="menu_close_all">إغلاق كل العلامات</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_forward">تقدّم</string>
+    <string name="cd_reload">إعادة تحميل</string>
+    <string name="cd_home">الرئيسية</string>
+    <string name="cd_menu">القائمة</string>
+
+    <string name="tabs_title">العلامات</string>
+    <string name="tabs_new">علامة جديدة</string>
+    <string name="tabs_empty">لا توجد علامات بعد</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="settings_themes">السمة</string>
+    <string name="settings_mode_dark">داكن</string>
+    <string name="settings_mode_light">فاتح</string>
+    <string name="settings_mode_amoled">AMOLED</string>
+    <string name="settings_wallpaper">خلفية الصفحة الرئيسية</string>
+    <string name="settings_wallpaper_custom">صورتك الخاصة</string>
+    <string name="settings_interface_scale">حجم الواجهة</string>
+    <string name="settings_compact">تنسيق مضغوط</string>
+    <string name="settings_home">الصفحة الرئيسية</string>
+    <string name="settings_show_clock">الساعة</string>
+    <string name="settings_show_greeting">التحية والتاريخ</string>
+    <string name="settings_show_shortcuts">بطاقات الاختصار</string>
+    <string name="settings_show_bottom">الأزرار السفلية</string>
+    <string name="settings_clock_24h">ساعة 24 ساعة</string>
+
+    <string name="settings_performance">الأداء</string>
+    <string name="settings_memory_limit">حد الذاكرة</string>
+    <string name="settings_memory_off">إيقاف</string>
+    <string name="settings_memory_current">قيد الاستخدام الآن: %1$d MB من %2$d MB</string>
+    <string name="settings_sleep_now">أوض علامات الخلفية كلها</string>
+    <string name="settings_never_sleep">مواقع لا تنام أبدًا</string>
+    <string name="settings_never_sleep_hint">مضيف واحد لكل سطر، مثل music.example.com</string>
+
+    <string name="settings_privacy">الخصوصية</string>
+    <string name="settings_adblock">حجب الإعلانات والمتتبعات</string>
+    <string name="settings_adblock_desc">يحجب شبكات الإعلانات والمتتبعات الشائعة، ويخفي إعلانات YouTube و Spotify</string>
+    <string name="settings_dnt">إرسال Do Not Track</string>
+    <string name="settings_darken">تعتيم المواقع</string>
+    <string name="settings_autoplay">منع التشغيل التلقائي</string>
+    <string name="settings_clear_history">مسح السجل</string>
+    <string name="settings_clear_cookies">مسح ملفات تعريف الارتباط</string>
+    <string name="settings_clear_cache">مسح الذاكرة المؤقتة</string>
+    <string name="confirm_clear">سيؤدي هذا إلى حذف البيانات على هذا الجهاز ولا يمكن التراجع عنه.</string>
+
+    <string name="settings_dns">DNS مشفّر</string>
+    <string name="settings_dns_desc">ينطبق على تنزيلات ووسائط Madify نفسها. تتبع صفحات الويب خدمة Private DNS في نظامك.</string>
+    <string name="settings_dns_custom">عنوان خادم مخصص</string>
+    <string name="settings_dns_system_hint">نصيحة: إعدادات أندرويد ← الشبكة ← Private DNS تفعّل التشفير على مستوى النظام.</string>
+    <string name="settings_open_private_dns">افتح إعدادات أندرويد</string>
+
+    <string name="settings_general">عام</string>
+    <string name="settings_search_engine">محرك البحث</string>
+    <string name="settings_session_restore">استعادة العلامات عند البدء</string>
+    <string name="settings_ember_minutes">عمر علامة الجمر</string>
+    <string name="settings_min">%1$d دقيقة</string>
+    <string name="settings_update_check">التحقق من التحديثات</string>
+
+    <string name="settings_about">حول</string>
+    <string name="settings_version">الإصدار</string>
+    <string name="settings_made_by">منفذ بلغة Kotlin من Madify، المتصفح الخفيف لويندوز من madriztra.</string>
+    <string name="settings_open_original">افتح Madify الأصلية</string>
+    <string name="settings_star">أضف نجمة لهذا المشروع على GitHub</string>
+
+    <string name="lists_empty_bookmarks">لا توجد مفضلة بعد</string>
+    <string name="lists_empty_history">لا يوجد سجل بعد</string>
+    <string name="lists_empty_downloads">لا توجد تنزيلات بعد</string>
+    <string name="downloads_paused">متوقف مؤقتًا</string>
+    <string name="downloads_done">اكتمل</string>
+    <string name="downloads_failed">فشل</string>
+    <string name="downloads_open">فتح</string>
+    <string name="downloads_delete">حذف</string>
+
+    <string name="ember_dialog_title">علامة جمر</string>
+    <string name="ember_dialog_text">علامة خاصة تحرق نفسها وسجلها وملفات تعريف الارتباط بعد:</string>
+    <string name="translate_dialog_title">ترجمة الصفحة</string>
+    <string name="translate_dialog_note">يُرسل نص الصفحة إلى Google Translate فقط عند استخدامك لهذه الميزة.</string>
+    <string name="zoom_dialog_title">تكبير الصفحة</string>
+    <string name="zoom_current">التكبير لـ %1$s</string>
+    <string name="toast_bookmarked">أُضيفت إلى المفضلة</string>
+    <string name="toast_bookmark_removed">أُزيلت من المفضلة</string>
+    <string name="toast_slept">%1$d علامات نائمة</string>
+    <string name="toast_burned">احترقت علامة الجمر</string>
+    <string name="update_available">تحديث متاح: %1$s</string>
+    <string name="cr_blocked">تم حجب %1$d إعلان</string>
+    <string name="find_hint">بحث في الصفحة</string>
+
+    <string name="ok">حسنًا</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="close">إغلاق</string>
+    <string name="save">حفظ</string>
+</resources>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_search_hint">Tìm trên web hoặc nhập địa chỉ</string>
+    <string name="home_ember_tab">Thẻ Ember</string>
+    <string name="home_wallpaper">Hình nền</string>
+    <string name="greeting_morning">Chào buổi sáng</string>
+    <string name="greeting_afternoon">Chào buổi chiều</string>
+    <string name="greeting_evening">Chào buổi tối</string>
+    <string name="greeting_night">Chúc ngủ ngon</string>
+
+    <string name="toolbar_new_tab">Thẻ mới</string>
+    <string name="toolbar_ember_tab">Thẻ Ember</string>
+    <string name="toolbar_add_bookmark">Đánh dấu trang này</string>
+    <string name="toolbar_bookmarks">Đánh dấu</string>
+    <string name="toolbar_history">Lịch sử</string>
+    <string name="toolbar_downloads">Tải xuống</string>
+    <string name="toolbar_find">Tìm trong trang</string>
+    <string name="toolbar_translate">Dịch trang</string>
+    <string name="toolbar_zoom">Thu phóng trang</string>
+    <string name="toolbar_settings">Cài đặt</string>
+    <string name="menu_close_all">Đóng tất cả thẻ</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_forward">Tiếp tục</string>
+    <string name="cd_reload">Tải lại</string>
+    <string name="cd_home">Trang chủ</string>
+    <string name="cd_menu">Menu</string>
+
+    <string name="tabs_title">Thẻ</string>
+    <string name="tabs_new">Thẻ mới</string>
+    <string name="tabs_empty">Chưa có thẻ nào</string>
+
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_appearance">Diện mạo</string>
+    <string name="settings_themes">Chủ đề</string>
+    <string name="settings_mode_dark">Tối</string>
+    <string name="settings_mode_light">Sáng</string>
+    <string name="settings_mode_amoled">AMOLED</string>
+    <string name="settings_wallpaper">Hình nền trang chủ</string>
+    <string name="settings_wallpaper_custom">Ảnh của bạn</string>
+    <string name="settings_interface_scale">Cỡ giao diện</string>
+    <string name="settings_compact">Bố cục gọn</string>
+    <string name="settings_home">Trang chủ</string>
+    <string name="settings_show_clock">Đồng hồ</string>
+    <string name="settings_show_greeting">Lời chào và ngày</string>
+    <string name="settings_show_shortcuts">Ô lối tắt</string>
+    <string name="settings_show_bottom">Nút dưới cùng</string>
+    <string name="settings_clock_24h">Đồng hồ 24 giờ</string>
+
+    <string name="settings_performance">Hiệu năng</string>
+    <string name="settings_memory_limit">Giới hạn bộ nhớ</string>
+    <string name="settings_memory_off">Tắt</string>
+    <string name="settings_memory_current">Đang dùng: %1$d MB trên %2$d MB</string>
+    <string name="settings_sleep_now">Cho mọi thẻ nền đi ngủ</string>
+    <string name="settings_never_sleep">Trang không bao giờ ngủ</string>
+    <string name="settings_never_sleep_hint">Mỗi máy chủ một dòng, ví dụ music.example.com</string>
+
+    <string name="settings_privacy">Quyền riêng tư</string>
+    <string name="settings_adblock">Chặn quảng cáo và trình theo dõi</string>
+    <string name="settings_adblock_desc">Chặn các mạng quảng cáo và trình theo dõi phổ biến, ẩn quảng cáo YouTube và Spotify</string>
+    <string name="settings_dnt">Gửi Do Not Track</string>
+    <string name="settings_darken">Làm tối trang web</string>
+    <string name="settings_autoplay">Chặn tự động phát</string>
+    <string name="settings_clear_history">Xóa lịch sử</string>
+    <string name="settings_clear_cookies">Xóa cookie</string>
+    <string name="settings_clear_cache">Xóa bộ nhớ đệm</string>
+    <string name="confirm_clear">Thao tác này xóa dữ liệu trên thiết bị này và không thể hoàn tác.</string>
+
+    <string name="settings_dns">DNS mã hóa</string>
+    <string name="settings_dns_desc">Áp dụng cho các bản tải xuống và nội dung của Madify. Trang web theo Private DNS của hệ thống.</string>
+    <string name="settings_dns_custom">URL máy chủ tùy chọn</string>
+    <string name="settings_dns_system_hint">Mẹo: Cài đặt Android → Mạng → Private DNS bật mã hóa toàn hệ thống.</string>
+    <string name="settings_open_private_dns">Mở cài đặt Android</string>
+
+    <string name="settings_general">Chung</string>
+    <string name="settings_search_engine">Công cụ tìm kiếm</string>
+    <string name="settings_session_restore">Khôi phục thẻ khi khởi động</string>
+    <string name="settings_ember_minutes">Tuổi thọ thẻ Ember</string>
+    <string name="settings_min">%1$d phút</string>
+    <string name="settings_update_check">Kiểm tra cập nhật</string>
+
+    <string name="settings_about">Giới thiệu</string>
+    <string name="settings_version">Phiên bản</string>
+    <string name="settings_made_by">Bản port Kotlin của Madify, trình duyệt nhẹ cho Windows của madriztra.</string>
+    <string name="settings_open_original">Mở Madify gốc</string>
+    <string name="settings_star">Đánh dấu sao dự án này trên GitHub</string>
+
+    <string name="lists_empty_bookmarks">Chưa có đánh dấu nào</string>
+    <string name="lists_empty_history">Chưa có lịch sử nào</string>
+    <string name="lists_empty_downloads">Chưa có tải xuống nào</string>
+    <string name="downloads_paused">Tạm dừng</string>
+    <string name="downloads_done">Hoàn tất</string>
+    <string name="downloads_failed">Thất bại</string>
+    <string name="downloads_open">Mở</string>
+    <string name="downloads_delete">Xóa</string>
+
+    <string name="ember_dialog_title">Thẻ Ember</string>
+    <string name="ember_dialog_text">Thẻ riêng tư tự đốt chính mình, lịch sử và cookie của nó sau:</string>
+    <string name="translate_dialog_title">Dịch trang</string>
+    <string name="translate_dialog_note">Văn bản trang chỉ được gửi tới Google Translate khi bạn dùng tính năng này.</string>
+    <string name="zoom_dialog_title">Thu phóng trang</string>
+    <string name="zoom_current">Thu phóng cho %1$s</string>
+    <string name="toast_bookmarked">Đã đánh dấu</string>
+    <string name="toast_bookmark_removed">Đã xóa đánh dấu</string>
+    <string name="toast_slept">%1$d thẻ đang ngủ</string>
+    <string name="toast_burned">Thẻ Ember đã cháy</string>
+    <string name="update_available">Có bản cập nhật: %1$s</string>
+    <string name="cr_blocked">Đã chặn %1$d quảng cáo</string>
+    <string name="find_hint">Tìm trong trang</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Hủy</string>
+    <string name="delete">Xóa</string>
+    <string name="close">Đóng</string>
+    <string name="save">Lưu</string>
+</resources>

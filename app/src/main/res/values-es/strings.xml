@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_search_hint">Busca en la web o escribe una dirección</string>
+    <string name="home_ember_tab">Pestaña Ember</string>
+    <string name="home_wallpaper">Fondo</string>
+    <string name="greeting_morning">Buenos días</string>
+    <string name="greeting_afternoon">Buenas tardes</string>
+    <string name="greeting_evening">Buenas noches</string>
+    <string name="greeting_night">Buenas noches</string>
+
+    <string name="toolbar_new_tab">Nueva pestaña</string>
+    <string name="toolbar_ember_tab">Pestaña Ember</string>
+    <string name="toolbar_add_bookmark">Guardar esta página</string>
+    <string name="toolbar_bookmarks">Marcadores</string>
+    <string name="toolbar_history">Historial</string>
+    <string name="toolbar_downloads">Descargas</string>
+    <string name="toolbar_find">Buscar en la página</string>
+    <string name="toolbar_translate">Traducir página</string>
+    <string name="toolbar_zoom">Zoom de página</string>
+    <string name="toolbar_settings">Ajustes</string>
+    <string name="menu_close_all">Cerrar todas las pestañas</string>
+    <string name="cd_back">Atrás</string>
+    <string name="cd_forward">Adelante</string>
+    <string name="cd_reload">Recargar</string>
+    <string name="cd_home">Inicio</string>
+    <string name="cd_menu">Menú</string>
+
+    <string name="tabs_title">Pestañas</string>
+    <string name="tabs_new">Nueva pestaña</string>
+    <string name="tabs_empty">Aún no hay pestañas</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_themes">Tema</string>
+    <string name="settings_mode_dark">Oscuro</string>
+    <string name="settings_mode_light">Claro</string>
+    <string name="settings_mode_amoled">AMOLED</string>
+    <string name="settings_wallpaper">Fondo de la página de inicio</string>
+    <string name="settings_wallpaper_custom">Tu propia imagen</string>
+    <string name="settings_interface_scale">Tamaño de la interfaz</string>
+    <string name="settings_compact">Diseño compacto</string>
+    <string name="settings_home">Página de inicio</string>
+    <string name="settings_show_clock">Reloj</string>
+    <string name="settings_show_greeting">Saludo y fecha</string>
+    <string name="settings_show_shortcuts">Iconos de acceso directo</string>
+    <string name="settings_show_bottom">Botones inferiores</string>
+    <string name="settings_clock_24h">Reloj de 24 horas</string>
+
+    <string name="settings_performance">Rendimiento</string>
+    <string name="settings_memory_limit">Límite de memoria</string>
+    <string name="settings_memory_off">Desactivado</string>
+    <string name="settings_memory_current">En uso: %1$d MB de %2$d MB</string>
+    <string name="settings_sleep_now">Dormir todas las pestañas en segundo plano</string>
+    <string name="settings_never_sleep">Sitios que nunca duermen</string>
+    <string name="settings_never_sleep_hint">Un host por línea, p. ej. music.example.com</string>
+
+    <string name="settings_privacy">Privacidad</string>
+    <string name="settings_adblock">Bloqueo de anuncios y rastreadores</string>
+    <string name="settings_adblock_desc">Bloquea redes publicitarias y rastreadores comunes, y oculta anuncios de YouTube y Spotify</string>
+    <string name="settings_dnt">Enviar Do Not Track</string>
+    <string name="settings_darken">Oscurecer sitios web</string>
+    <string name="settings_autoplay">Detener reproducción automática</string>
+    <string name="settings_clear_history">Borrar historial</string>
+    <string name="settings_clear_cookies">Borrar cookies</string>
+    <string name="settings_clear_cache">Borrar caché</string>
+    <string name="confirm_clear">Esto borra los datos de este dispositivo y no se puede deshacer.</string>
+
+    <string name="settings_dns">DNS cifrado</string>
+    <string name="settings_dns_desc">Se aplica a las descargas y los medios del propio Madify. Las páginas web siguen tu DNS Privado del sistema.</string>
+    <string name="settings_dns_custom">URL del servidor personalizado</string>
+    <string name="settings_dns_system_hint">Consejo: Ajustes de Android → Red → DNS Privado activa el cifrado en todo el sistema.</string>
+    <string name="settings_open_private_dns">Abrir ajustes de Android</string>
+
+    <string name="settings_general">General</string>
+    <string name="settings_search_engine">Motor de búsqueda</string>
+    <string name="settings_session_restore">Restaurar pestañas al iniciar</string>
+    <string name="settings_ember_minutes">Duración de la pestaña Ember</string>
+    <string name="settings_min">%1$d min</string>
+    <string name="settings_update_check">Buscar actualizaciones</string>
+
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_version">Versión</string>
+    <string name="settings_made_by">Un port a Kotlin de Madify, el navegador ligero para Windows de madriztra.</string>
+    <string name="settings_open_original">Abrir el Madify original</string>
+    <string name="settings_star">Dar una estrella a este proyecto en GitHub</string>
+
+    <string name="lists_empty_bookmarks">Aún no hay marcadores</string>
+    <string name="lists_empty_history">Aún no hay historial</string>
+    <string name="lists_empty_downloads">Aún no hay descargas</string>
+    <string name="downloads_paused">En pausa</string>
+    <string name="downloads_done">Completado</string>
+    <string name="downloads_failed">Fallido</string>
+    <string name="downloads_open">Abrir</string>
+    <string name="downloads_delete">Eliminar</string>
+
+    <string name="ember_dialog_title">Pestaña Ember</string>
+    <string name="ember_dialog_text">Una pestaña privada que se quema a sí misma, con su historial y sus cookies, después de:</string>
+    <string name="translate_dialog_title">Traducir página</string>
+    <string name="translate_dialog_note">El texto de la página solo se envía a Google Translate cuando usas esto.</string>
+    <string name="zoom_dialog_title">Zoom de página</string>
+    <string name="zoom_current">Zoom de %1$s</string>
+    <string name="toast_bookmarked">Guardado</string>
+    <string name="toast_bookmark_removed">Marcador eliminado</string>
+    <string name="toast_slept">%1$d pestañas dormidas</string>
+    <string name="toast_burned">Pestaña Ember quemada</string>
+    <string name="update_available">Actualización disponible: %1$s</string>
+    <string name="cr_blocked">%1$d anuncios bloqueados</string>
+    <string name="find_hint">Buscar en la página</string>
+
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Eliminar</string>
+    <string name="close">Cerrar</string>
+    <string name="save">Guardar</string>
+</resources>

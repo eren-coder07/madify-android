@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Madify</string>
+
+    <!-- Home page -->
+    <string name="home_search_hint">Search the web or type an address</string>
+    <string name="home_ember_tab">Ember tab</string>
+    <string name="home_wallpaper">Wallpaper</string>
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_night">Good night</string>
+
+    <!-- Toolbar and menu -->
+    <string name="toolbar_new_tab">New tab</string>
+    <string name="toolbar_ember_tab">Ember tab</string>
+    <string name="toolbar_add_bookmark">Bookmark this page</string>
+    <string name="toolbar_bookmarks">Bookmarks</string>
+    <string name="toolbar_history">History</string>
+    <string name="toolbar_downloads">Downloads</string>
+    <string name="toolbar_find">Find in page</string>
+    <string name="toolbar_translate">Translate page</string>
+    <string name="toolbar_zoom">Page zoom</string>
+    <string name="toolbar_settings">Settings</string>
+    <string name="menu_close_all">Close all tabs</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_forward">Forward</string>
+    <string name="cd_reload">Reload</string>
+    <string name="cd_home">Home</string>
+    <string name="cd_menu">Menu</string>
+
+    <!-- Tabs -->
+    <string name="tabs_title">Tabs</string>
+    <string name="tabs_new">New tab</string>
+    <string name="tabs_empty">No tabs yet</string>
+
+    <!-- Home page settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_themes">Theme</string>
+    <string name="settings_mode_dark">Dark</string>
+    <string name="settings_mode_light">Light</string>
+    <string name="settings_mode_amoled">AMOLED</string>
+    <string name="settings_wallpaper">Home page wallpaper</string>
+    <string name="settings_wallpaper_custom">Your own image</string>
+    <string name="settings_interface_scale">Interface size</string>
+    <string name="settings_compact">Compact layout</string>
+    <string name="settings_home">Home page</string>
+    <string name="settings_show_clock">Clock</string>
+    <string name="settings_show_greeting">Greeting and date</string>
+    <string name="settings_show_shortcuts">Shortcut tiles</string>
+    <string name="settings_show_bottom">Bottom buttons</string>
+    <string name="settings_clock_24h">24-hour clock</string>
+
+    <!-- Performance -->
+    <string name="settings_performance">Performance</string>
+    <string name="settings_memory_limit">Memory limit</string>
+    <string name="settings_memory_off">Off</string>
+    <string name="settings_memory_current">In use now: %1$d MB of %2$d MB</string>
+    <string name="settings_sleep_now">Sleep all background tabs</string>
+    <string name="settings_never_sleep">Sites that never sleep</string>
+    <string name="settings_never_sleep_hint">One host per line, e.g. music.example.com</string>
+
+    <!-- Privacy -->
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_adblock">Ad and tracker blocking</string>
+    <string name="settings_adblock_desc">Blocks common ad networks and trackers, and hides YouTube and Spotify ads</string>
+    <string name="settings_dnt">Send Do Not Track</string>
+    <string name="settings_darken">Darken websites</string>
+    <string name="settings_autoplay">Stop autoplay</string>
+    <string name="settings_clear_history">Clear history</string>
+    <string name="settings_clear_cookies">Clear cookies</string>
+    <string name="settings_clear_cache">Clear cache</string>
+    <string name="confirm_clear">This deletes the data on this device. It cannot be undone.</string>
+
+    <!-- DNS -->
+    <string name="settings_dns">Encrypted DNS</string>
+    <string name="settings_dns_desc">Applies to Madify\'s own downloads and media. Web pages follow your system Private DNS.</string>
+    <string name="settings_dns_custom">Custom server URL</string>
+    <string name="settings_dns_system_hint">Tip: Android Settings → Network → Private DNS turns on system-wide encryption.</string>
+    <string name="settings_open_private_dns">Open Android settings</string>
+
+    <!-- General -->
+    <string name="settings_general">General</string>
+    <string name="settings_search_engine">Search engine</string>
+    <string name="settings_session_restore">Restore tabs on startup</string>
+    <string name="settings_ember_minutes">Ember tab lifetime</string>
+    <string name="settings_min">%1$d min</string>
+    <string name="settings_update_check">Check for updates</string>
+
+    <!-- About -->
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_made_by">A Kotlin port of Madify, the lightweight browser for Windows by madriztra.</string>
+    <string name="settings_open_original">Open the original Madify</string>
+    <string name="settings_star">Star this project on GitHub</string>
+
+    <!-- Lists -->
+    <string name="lists_empty_bookmarks">No bookmarks yet</string>
+    <string name="lists_empty_history">No history yet</string>
+    <string name="lists_empty_downloads">No downloads yet</string>
+    <string name="downloads_paused">Paused</string>
+    <string name="downloads_done">Done</string>
+    <string name="downloads_failed">Failed</string>
+    <string name="downloads_open">Open</string>
+    <string name="downloads_delete">Delete</string>
+
+    <!-- Dialogs and toasts -->
+    <string name="ember_dialog_title">Ember tab</string>
+    <string name="ember_dialog_text">A private tab that burns itself, its history, and its cookies after:</string>
+    <string name="translate_dialog_title">Translate page</string>
+    <string name="translate_dialog_note">Page text is sent to Google Translate only when you use this.</string>
+    <string name="zoom_dialog_title">Page zoom</string>
+    <string name="zoom_current">Zoom for %1$s</string>
+    <string name="toast_bookmarked">Bookmarked</string>
+    <string name="toast_bookmark_removed">Bookmark removed</string>
+    <string name="toast_slept">%1$d tabs asleep</string>
+    <string name="toast_burned">Ember tab burned</string>
+    <string name="update_available">Update available: %1$s</string>
+    <string name="cr_blocked">%1$d ads blocked</string>
+    <string name="find_hint">Find in page</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="close">Close</string>
+    <string name="save">Save</string>
+</resources>
