@@ -1,0 +1,11 @@
+/target
+/out
+*.keystore
+*.jks
+work/
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Madify</title>
+<style>
+:root{--bg:#14161c;--panel:#1b1e26;--panel2:#22262f;--text:#e8eaf0;--muted:#8b92a3;--accent:#e02a55;--accent2:#ff7a2f;--border:#2b303c}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif}
+html,body{height:100%;background:var(--bg);color:var(--text);overflow:hidden}
+body{display:flex;flex-direction:column}
+#bar{display:flex;align-items:center;gap:8px;padding:10px 12px 12px;background:var(--bg)}
+.ibtn{background:none;border:none;color:var(--muted);font-size:19px;width:34px;height:34px;flex:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ibtn:active{background:var(--panel2)}
+#pill{flex:1;display:flex;align-items:center;gap:8px;background:var(--panel);border:1.5px solid var(--border);border-radius:22px;padding:7px 14px;min-width:0;transition:border-color .2s}
+#pill.loading{border-color:var(--accent2)}
+#omni{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14.5px;min-width:0}
+#omni::placeholder{color:var(--muted)}
+#lock{font-size:12px;color:var(--muted);flex:none}
+#emberBadge{flex:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px}
+.overlay{flex:1;background:var(--panel);border-top:1px solid var(--border);padding:14px;overflow-y:auto;display:none}
+.overlay.open{display:block}
+.sec{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;cursor:pointer;font-size:14.5px}
+.row:active{background:var(--panel2)}
+.row .ic{width:26px;text-align:center;font-size:17px;flex:none}
+.tabrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14px;color:var(--muted)}
+.tabrow:active,.tabrow.cur{background:var(--panel2);color:var(--text)}
+.tabrow .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabrow .cl{color:var(--muted);padding:4px 8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw{border-radius:12px;padding:10px 6px;text-align:center;font-size:10px;cursor:pointer;border:2px solid transparent;color:#fff}
+.sw.sel{border-color:#fff}
+select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:14px;outline:none}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px;font-size:14.5px}
+.switch{position:relative;width:44px;height:24px;background:var(--panel2);border-radius:12px;transition:.2s;flex:none}
+.switch.on{background:var(--accent)}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on::after{left:23px}
+.help{background:var(--panel2);border-radius:12px;padding:12px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.btn{display:block;width:100%;background:var(--panel2);color:var(--accent);border:none;border-radius:12px;padding:12px;font-size:14.5px;font-weight:600;cursor:pointer;margin-top:10px}
+.about{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+.about b{color:var(--text)}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button class="ibtn" id="backBtn" style="display:none">&#8592;</button>
+  <div id="pill">
+    <span id="emberBadge" hidden></span>
+    <input id="omni" autocomplete="off" spellcheck="false" list="sug" placeholder="Search or type a URL">
+    <datalist id="sug"></datalist>
+    <span id="lock">&#128274;</span>
+  </div>
+  <button class="ibtn" id="reloadBtn">&#10227;</button>
+  <button class="ibtn" id="menuBtn">&#8942;</button>
+</div>
+
+<div class="overlay" id="drawer">
+  <div class="sec" id="t-tabs">Tabs</div>
+  <div id="tablist"></div>
+  <button class="btn" id="newTabBtn">&#43; <span id="t-newtab">New tab</span></button>
+  <div class="sec" id="t-actions">Actions</div>
+  <div class="row" id="emberRow"><span class="ic">&#128293;</span><span id="t-ember">Ember tab (burns in...)</span></div>
+  <div class="row" id="emberOpts" hidden>
+    <span style="flex:1"></span>
+    <button class="ibtn" data-min="5">5m</button><button class="ibtn" data-min="15">15m</button>
+    <button class="ibtn" data-min="30">30m</button><button class="ibtn" data-min="60">60m</button>
+  </div>
+  <div class="row" id="translateRow"><span class="ic">&#127760;</span><span id="t-translate">Translate page</span></div>
+  <div class="row" id="downloadsRow"><span class="ic">&#8681;</span><span id="t-downloads">Downloads</span></div>
+  <div class="row" id="settingsRow"><span class="ic">&#9881;</span><span id="t-settings">Settings</span></div>
+</div>
+
+<div class="overlay" id="settings">
+  <div class="sec" id="t-themes">Themes</div>
+  <div class="grid" id="themeGrid"></div>
+  <div class="sec" id="t-language">Language</div>
+  <select id="langSel"></select>
+  <div class="sec" id="t-engine">Search engine</div>
+  <select id="engineSel"></select>
+  <div class="sec" id="t-misc">More</div>
+  <div class="toggle"><span id="t-desktop">Desktop site</span><div class="switch" id="uaSwitch"></div></div>
+  <div class="sec">Private DNS (encrypted DNS)</div>
+  <div class="help" id="t-pdnshelp">Android routes DNS for every app. Open <b>Settings &#8594; Network &#8594; Private DNS</b> and enter <b>dns.google</b>, <b>one.one.one.one</b> or <b>dns.adguard-dns.com</b> to encrypt DNS for Madify and everything else.</div>
+  <button class="btn" id="clearBtn" style="color:var(--accent)">&#128293; <span id="t-cleardata">Burn cookies and data</span></button>
+  <div class="about"><b>Madify for Android 2.0.0</b><br>A pure-Rust browser core — no Kotlin, no Gradle, APK under 2 MB.<br>Port of <b>Madify</b> by madriztra. System WebView (Chromium) renders pages.</div>
+</div>
+
+<script>
+"use strict";
+/* ============================== themes ============================== */
+var THEMES=[
+ {n:"Midnight", bg:"#14161c",panel:"#1b1e26",panel2:"#22262f",text:"#e8eaf0",muted:"#8b92a3",accent:"#e02a55",accent2:"#ff7a2f",border:"#2b303c"},
+ {n:"AMOLED",   bg:"#000000",panel:"#0d0d0f",panel2:"#17171a",text:"#e6e6e6",muted:"#7f8087",accent:"#e02a55",accent2:"#ff7a2f",border:"#1f1f24"},
+ {n:"Graphite", bg:"#1a1d21",panel:"#212529",panel2:"#2a2f34",text:"#dfe3e8",muted:"#8a9099",accent:"#4d9fff",accent2:"#5ee0a0",border:"#31373e"},
+ {n:"Ember",    bg:"#1a1210",panel:"#231813",panel2:"#2e1f18",text:"#f2e6de",muted:"#a08a7d",accent:"#ff6a2f",accent2:"#ffb02f",border:"#3a281f"},
+ {n:"Forest",   bg:"#101b14",panel:"#16241b",panel2:"#1e2f24",text:"#dfeee5",muted:"#84a191",accent:"#39d98a",accent2:"#c8f560",border:"#25382c"},
+ {n:"Ocean",    bg:"#0e1620",panel:"#141f2b",panel2:"#1c2a38",text:"#ddeaf4",muted:"#7f95a6",accent:"#3fb0ff",accent2:"#6fd6c3",border:"#243544"},
+ {n:"Plum",     bg:"#170f1c",panel:"#1f1525",panel2:"#2a1e31",text:"#ecdfef",muted:"#9884a1",accent:"#c06cff",accent2:"#ff6cd0",border:"#332540"},
+ {n:"Rose",     bg:"#1c1014",panel:"#251519",panel2:"#301c22",text:"#f4e2e6",muted:"#a6848d",accent:"#ff5f7e",accent2:"#ffb36c",border:"#3a262d"},
+ {n:"Coffee",   bg:"#171310",panel:"#1f1a15",panel2:"#292219",text:"#efe7dd",muted:"#9c8f80",accent:"#e0a35c",accent2:"#c8e0a0",border:"#332b21"},
+ {n:"Soft Light",bg:"#f4f2ee",panel:"#ffffff",panel2:"#eceae4",text:"#232323",muted:"#8b8b90",accent:"#e02a55",accent2:"#ff7a2f",border:"#dcd9d2"},
+ {n:"Paper",    bg:"#f7f7f7",panel:"#ffffff",panel2:"#ececec",text:"#1f1f1f",muted:"#8a8a8f",accent:"#3b6fe0",accent2:"#3fae70",border:"#dfdfdf"},
+ {n:"Mint",     bg:"#eef4ef",panel:"#ffffff",panel2:"#e2ece4",text:"#1c2b22",muted:"#7d8f84",accent:"#25a56b",accent2:"#e0953f",border:"#d8e2da"}
+];
+var LANGS=[["en","English"],["id","Indonesia"],["es","Español"],["zh","中文"],["ar","العربية"],["vi","Tiếng Việt"]];
+var ENGINES=[["ddg","DuckDuckGo","https://html.duckduckgo.com/html/?q="],["google","Google","https://www.google.com/search?q="],["bing","Bing","https://www.bing.com/search?q="],["startpage","Startpage","https://www.startpage.com/sp/search?query="]];
+var I18N={
+ en:{ph:"Search or type a URL",tabs:"Tabs",newtab:"New tab",actions:"Actions",ember:"Ember tab — burns in...",translate:"Translate page",downloads:"Downloads",settings:"Settings",themes:"Themes",language:"Language",engine:"Search engine",misc:"More",desktop:"Desktop site",pdns:"Private DNS (encrypted DNS)",pdnsHelp:"Android routes DNS for every app. Open <b>Settings &#8594; Network &#8594; Private DNS</b> and enter <b>dns.google</b>, <b>one.one.one.one</b> or <b>dns.adguard-dns.com</b> to encrypt DNS for Madify and everything else.",cleardata:"Burn cookies and data",about:"<b>Madify for Android 2.0.0</b><br>A pure-Rust browser core — no Kotlin, no Gradle, APK under 2 MB.<br>Port of <b>Madify</b> by madriztra. System WebView (Chromium) renders pages.",home:"Home",back:"Back",history:"Recent"},
+ id:{ph:"Cari atau ketik URL",tabs:"Tab",newtab:"Tab baru",actions:"Tindakan",ember:"Tab Ember — terbakar dalam...",translate:"Terjemahkan halaman",downloads:"Unduhan",settings:"Pengaturan",themes:"Tema",language:"Bahasa",engine:"Mesin pencari",misc:"Lainnya",desktop:"Situs desktop",pdns:"DNS Privat (DNS terenkripsi)",pdnsHelp:"Android merutekan DNS untuk semua aplikasi. Buka <b>Setelan &#8594; Jaringan &#8594; DNS Privat</b> lalu isi <b>dns.google</b>, <b>one.one.one.one</b> atau <b>dns.adguard-dns.com</b> untuk mengenkripsi DNS.",cleardata:"Bakar cookie dan data",about:"<b>Madify untuk Android 2.0.0</b><br>Inti peramban murni Rust — tanpa Kotlin, tanpa Gradle, APK di bawah 2 MB.<br>Porting <b>Madify</b> oleh madriztra. WebView sistem merender halaman.",home:"Beranda",back:"Kembali",history:"Terbaru"},
+ es:{ph:"Busca o escribe una URL",tabs:"Pestañas",newtab:"Nueva pestaña",actions:"Acciones",ember:"Pestaña Ember — arde en...",translate:"Traducir página",downloads:"Descargas",settings:"Ajustes",themes:"Temas",language:"Idioma",engine:"Buscador",misc:"Más",desktop:"Sitio de escritorio",pdns:"DNS privado (DNS cifrado)",pdnsHelp:"Android enruta el DNS de todas las apps. Abre <b>Ajustes &#8594; Red &#8594; DNS privado</b> e introduce <b>dns.google</b>, <b>one.one.one.one</b> o <b>dns.adguard-dns.com</b>.",cleardata:"Quemar cookies y datos",about:"<b>Madify para Android 2.0.0</b><br>Núcleo del navegador en Rust puro — sin Kotlin, sin Gradle, APK de menos de 2 MB.<br>Port de <b>Madify</b> de madriztra. WebView del sistema renderiza las páginas.",home:"Inicio",back:"Atrás",history:"Recientes"},
+ zh:{ph:"搜索或输入网址",tabs:"标签页",newtab:"新建标签页",actions:"操作",ember:"余烬标签 — 将烧毁...",translate:"翻译页面",downloads:"下载",settings:"设置",themes:"主题",language:"语言",engine:"搜索引擎",misc:"更多",desktop:"桌面版网站",pdns:"私人 DNS（加密 DNS）",pdnsHelp:"Android 为所有应用路由 DNS。打开 <b>设置 &#8594; 网络 &#8594; 私人 DNS</b>，填入 <b>dns.google</b>、<b>one.one.one.one</b> 或 <b>dns.adguard-dns.com</b> 即可加密 DNS。",cleardata:"清除 Cookie 与数据",about:"<b>Madify for Android 2.0.0</b><br>纯 Rust 浏览器内核 — 无 Kotlin、无 Gradle，APK 小于 2 MB。<br>移植自 madriztra 的 <b>Madify</b>。页面由系统 WebView（Chromium）渲染。",home:"主页",back:"返回",history:"最近"},
+ ar:{ph:"ابحث أو اكتب رابطًا",tabs:"علامات التبويب",newtab:"علامة تبويب جديدة",actions:"إجراءات",ember:"علامة الجمر — تحترق خلال...",translate:"ترجمة الصفحة",downloads:"التنزيلات",settings:"الإعدادات",themes:"السمات",language:"اللغة",engine:"محرك البحث",misc:"المزيد",desktop:"موقع سطح المكتب",pdns:"DNS خاص (DNS مشفّر)",pdnsHelp:"يوجّه أندرويد DNS لكل التطبيقات. افتح <b>الإعدادات &#8594; الشبكة &#8594; DNS خاص</b> وأدخل <b>dns.google</b> أو <b>one.one.one.one</b> أو <b>dns.adguard-dns.com</b>.",cleardata:"حرق ملفات تعريف الارتباط والبيانات",about:"<b>Madify لأندرويد 2.0.0</b><br>نواة متصفح بلغة Rust الخالصة — بلا Kotlin ولا Gradle، حجم APK أقل من 2 ميغابايت.<br>نقل <b>Madify</b> لمطوره madriztra. WebView النظام يعرض الصفحات.",home:"الرئيسية",back:"رجوع",history:"الأحدث"},
+ vi:{ph:"Tìm kiếm hoặc nhập URL",tabs:"Thẻ",newtab:"Thẻ mới",actions:"Thao tác",ember:"Thẻ Ember — cháy sau...",translate:"Dịch trang",downloads:"Tải xuống",settings:"Cài đặt",themes:"Chủ đề",language:"Ngôn ngữ",engine:"Công cụ tìm kiếm",misc:"Thêm",desktop:"Trang bản máy tính",pdns:"DNS riêng (DNS mã hóa)",pdnsHelp:"Android định tuyến DNS cho mọi ứng dụng. Mở <b>Cài đặt &#8594; Mạng &#8594; DNS riêng</b> rồi nhập <b>dns.google</b>, <b>one.one.one.one</b> hoặc <b>dns.adguard-dns.com</b>.",cleardata:"Đốt cookie và dữ liệu",about:"<b>Madify cho Android 2.0.0</b><br>Lõi trình duyệt Rust thuần — không Kotlin, không Gradle, APK dưới 2 MB.<br>Chuyển thể từ <b>Madify</b> của madriztra. WebView hệ thống hiển thị trang.",home:"Trang chủ",back:"Quay lại",history:"Gần đây"}
+};
+/* ============================== state ============================== */
+var LS=window.localStorage;
+function g(k,d){try{var v=LS.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function s(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
+var nonce=Date.now();
+function cmd(action,payload){nonce++;document.cookie="mcmd="+nonce+":"+action+":"+encodeURIComponent(payload||"")+";path=/;max-age=31536000;SameSite=Lax";}
+function resolve(v){
+ v=v.trim();if(!v)return null;
+ if(/^https?:\/\//i.test(v))return v;
+ if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/\S*)?$/.test(v)&&!v.includes(" "))return "https://"+v;
+ var eng=ENGINES.find(function(e){return e[0]===g("madify_engine","ddg")})||ENGINES[0];
+ return eng[2]+encodeURIComponent(v);
+}
+/* ============================== i18n / theme ============================== */
+var lang=g("madify_lang","en");var T=I18N[lang]||I18N.en;
+function applyTheme(i){i=Math.max(0,Math.min(11,i|0));s("madify_theme",i);var t=THEMES[i],r=document.documentElement.style;
+ r.setProperty("--bg",t.bg);r.setProperty("--panel",t.panel);r.setProperty("--panel2",t.panel2);r.setProperty("--text",t.text);
+ r.setProperty("--muted",t.muted);r.setProperty("--accent",t.accent);r.setProperty("--accent2",t.accent2);r.setProperty("--border",t.border);
+ var hex=t.bg.replace("#","");cmd("theme",hex);}
+function applyLang(){T=I18N[lang]||I18N.en;document.documentElement.lang=lang;document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
+ var m={t:"tabsec",tabs:T.tabs}; /* placeholders below */
+ setText("t-newtab",T.newtab);setText("t-ember",T.ember);setText("t-translate",T.translate);setText("t-downloads",T.downloads);
+ setText("t-settings",T.settings);setText("t-themes",T.themes);setText("t-language",T.language);setText("t-engine",T.engine);
+ setText("t-misc",T.misc);setText("t-desktop",T.desktop);setText("t-pdnshelp",T.pdnsHelp);setText("t-cleardata",T.cleardata);
+ omni.placeholder=T.ph;}
+function setText(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
+/* ============================== chrome API (from Rust) ============================== */
+window.Madify={
+ setUrl:function(u){curUrl=u||"";var home=!u||u==="about:blank"||u.indexOf("home.madify.app")>=0;
+   omni.value=home?"":u;lockEl.textContent=home?"":"\uD83D\uDD13";updTabs();
+   if(u&&!home)pushHist(u);},
+ setLoading:function(b){pill.classList.toggle("loading",!!b);reloadBtn.innerHTML=b?"\u2715":"\u27F3";},
+ setCanBack:function(b){backBtn.style.display=b?"flex":"none";}
+};
+/* ============================== bar ============================== */
+var omni=document.getElementById("omni"),pill=document.getElementById("pill"),lockEl=document.getElementById("lock");
+var reloadBtn=document.getElementById("reloadBtn"),menuBtn=document.getElementById("menuBtn"),backBtn=document.getElementById("backBtn");
+var curUrl="",hist=g("madify_hist",[]);
+function pushHist(u){hist=hist.filter(function(h){return h!==u});hist.unshift(u);hist=hist.slice(0,20);s("madify_hist",hist);fillSug();}
+function fillSug(){var dl=document.getElementById("sug");dl.innerHTML="";hist.slice(0,8).forEach(function(h){var o=document.createElement("option");o.value=h;dl.appendChild(o)});}
+omni.addEventListener("keydown",function(ev){
+ if(ev.key==="Enter"){var r=resolve(omni.value);if(r){omni.blur();cmd("navigate",r);}omni.blur();}
+});
+reloadBtn.addEventListener("click",function(){cmd("reload");});
+backBtn.addEventListener("click",function(){cmd("back");});
+/* ============================== overlays ============================== */
+var drawer=document.getElementById("drawer"),settings=document.getElementById("settings"),overlay="bar";
+function showOverlay(which){
+ overlay=which;drawer.classList.toggle("open",which==="menu");settings.classList.toggle("open",which==="settings");
+ menuBtn.innerHTML=which==="bar"?"\u2630":"\u2715";
+ cmd("height",which==="settings"?"settings":which==="menu"?"menu":"bar");
+ if(which==="menu")renderTabs();
+}
+menuBtn.addEventListener("click",function(){showOverlay(overlay==="bar"?"menu":"bar");});
+/* ============================== tabs ============================== */
+function updTabs(){var tabs=g("madify_tabs",[]);if(!tabs.length)tabs=[{u:""}];tabs[0].u=curUrl||"";s("madify_tabs",tabs);}
+function renderTabs(){var tabs=g("madify_tabs",[]);if(!tabs.length)tabs=[{u:curUrl||""}];tabs[0].u=curUrl||"";
+ var tl=document.getElementById("tablist");tl.innerHTML="";
+ tabs.forEach(function(t,i){var d=document.createElement("div");d.className="tabrow"+(i===0?" cur":"");
+ var tx=document.createElement("span");tx.className="tx";var host=t.u?t.u.replace(/^https?:\/\//,"").split("/")[0]:T.home;
+ tx.textContent=host||T.home;var cl=document.createElement("span");cl.className="cl";cl.innerHTML="&#10005;";
+ cl.addEventListener("click",function(ev){ev.stopPropagation();tabs.splice(i,1);if(!tabs.length)tabs=[{u:""}];s("madify_tabs",tabs);renderTabs();});
+ d.appendChild(tx);d.appendChild(cl);d.addEventListener("click",function(){showOverlay("bar");cmd("navigate",t.u||"https://home.madify.app/");});
+ tl.appendChild(d);});}
+document.getElementById("newTabBtn").addEventListener("click",function(){var tabs=g("madify_tabs",[]);tabs.push({u:""});s("madify_tabs",tabs);showOverlay("bar");cmd("newtab");});
+/* ============================== ember ============================== */
+var emberUntil=0,emberTimer=null;
+document.getElementById("emberRow").addEventListener("click",function(){var o=document.getElementById("emberOpts");o.hidden=!o.hidden;});
+document.getElementById("emberOpts").addEventListener("click",function(ev){var b=ev.target;if(!b.dataset.min)return;
+ emberUntil=Date.now()+parseInt(b.dataset.min,10)*60000;showOverlay("bar");startEmber();});
+function startEmber(){if(emberTimer)clearInterval(emberTimer);var badge=document.getElementById("emberBadge");badge.hidden=false;
+ emberTimer=setInterval(function(){var left=emberUntil-Date.now();
+ if(left<=0){clearInterval(emberTimer);emberTimer=null;badge.hidden=true;cmd("ember_close");return;}
+ var m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);badge.textContent="\uD83D\uDD25 "+m+":"+(sec<10?"0":"")+sec;},1000);}
+/* ============================== actions ============================== */
+document.getElementById("translateRow").addEventListener("click",function(){showOverlay("bar");cmd("translate",lang==="zh"?"zh-CN":lang);});
+document.getElementById("downloadsRow").addEventListener("click",function(){showOverlay("bar");cmd("downloads");});
+document.getElementById("settingsRow").addEventListener("click",function(){showOverlay("settings");});
+document.getElementById("clearBtn").addEventListener("click",function(){showOverlay("bar");cmd("ember_close");});
+/* ============================== settings ============================== */
+var tg=document.getElementById("themeGrid");THEMES.forEach(function(t,i){var d=document.createElement("div");d.className="sw";
+ d.style.background=t.bg;d.textContent=t.n;
+ var lum=parseInt(t.bg.slice(1,3),16)>140;d.style.color=lum?"#333":"#eee";
+ d.addEventListener("click",function(){applyTheme(i);markTheme();});tg.appendChild(d);});
+function markTheme(){var cur=g("madify_theme",0);var kids=tg.children;for(var i=0;i<kids.length;i++)kids[i].classList.toggle("sel",i===cur);}
+var langSel=document.getElementById("langSel");LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];langSel.appendChild(o);});
+langSel.value=lang;langSel.addEventListener("change",function(){lang=langSel.value;s("madify_lang",lang);applyLang();});
+var engineSel=document.getElementById("engineSel");ENGINES.forEach(function(e){var o=document.createElement("option");o.value=e[0];o.textContent=e[1];engineSel.appendChild(o);});
+engineSel.value=g("madify_engine","ddg");engineSel.addEventListener("change",function(){s("madify_engine",engineSel.value);});
+var uaSwitch=document.getElementById("uaSwitch");uaSwitch.classList.toggle("on",g("madify_ua",false));
+uaSwitch.addEventListener("click",function(){var on=!uaSwitch.classList.contains("on");uaSwitch.classList.toggle("on",on);s("madify_ua",on);cmd("ua",on?"1":"0");});
+/* ============================== boot ============================== */
+applyTheme(g("madify_theme",0));applyLang();fillSug();markTheme();
+cmd("theme",THEMES[g("madify_theme",0)].bg.replace("#",""));
+</script>
+</body>
+</html>

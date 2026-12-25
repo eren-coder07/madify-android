@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#000}
+#wrap{display:flex;flex-direction:column;width:100%;height:100%}
+iframe{border:none;width:100%;display:block}
+#chrome{height:60px;flex:none;transition:height .18s ease}
+#content{flex:1;min-height:0}</style></head>
+<body><div id="wrap">
+<iframe id="chrome" src="/assets/chrome.html"></iframe>
+<iframe id="content" src="/assets/home.html"></iframe>
+</div>
+<script>
+var last=null;
+setInterval(function(){
+  var c=document.cookie;var i=c.indexOf("mcmd=");if(i<0)return;
+  var v=c.substr(i+5).split(";")[0];var p=v.split(":");
+  var nonce=p[0],action=p[1],payload=decodeURIComponent(p[2]||"");
+  if(nonce===last)return;last=nonce;
+  var ch=document.getElementById("chrome");
+  var H=window.innerHeight;
+  if(action==="height"){
+    if(payload==="bar")ch.style.height="60px";
+    else if(payload==="menu")ch.style.height=(H*0.45)+"px";
+    else if(payload==="settings")ch.style.height=(H*0.72)+"px";
+  } else if(action==="navigate"||action==="newtab"||action==="back"){
+    ch.style.height="60px";
+  }
+},200);
+</script></body></html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Madify</title>
+<style>
+:root{--bg:#14161c;--panel:#1b1e26;--panel2:#22262f;--text:#e8eaf0;--muted:#8b92a3;--accent:#e02a55;--accent2:#ff7a2f;--border:#2b303c}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif}
+html,body{height:100%;background:var(--bg);color:var(--text);overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center}
+#crater{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#fg{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:6vh 18px 4vh}
+#clock{font-size:52px;font-weight:250;letter-spacing:2px;line-height:1}
+#greet{margin-top:8px;font-size:15px;color:var(--muted)}
+#hint{margin-top:10px;font-size:12.5px;color:var(--muted);opacity:.85}
+#tiles{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:420px}
+.tile{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer}
+.tile:active{background:var(--panel2)}
+.tile .t-ic{font-size:24px}
+.tile .t-nm{margin-top:8px;font-size:11.5px;color:var(--muted)}
+.light{--bg:#f4f2ee;--panel:#ffffff;--panel2:#eceae4;--text:#232323;--muted:#7a7a80;--accent:#e02a55;--accent2:#ff7a2f;--border:#dcd9d2}
+#batt{position:fixed;bottom:10px;right:14px;z-index:2;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+</style>
+</head>
+<body>
+<canvas id="crater"></canvas>
+<div id="fg">
+  <div id="clock">--:--</div>
+  <div id="greet"></div>
+  <div id="hint"></div>
+  <div id="tiles"></div>
+</div>
+<div id="batt"></div>
+<script>
+"use strict";
+var LS=window.localStorage;
+function g(k,d){try{var v=LS.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function s(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
+var nonce=Date.now();
+function cmd(action,payload){nonce++;document.cookie="mcmd="+nonce+":"+action+":"+encodeURIComponent(payload||"")+";path=/;max-age=31536000;SameSite=Lax";}
+function resolve(v){
+ v=v.trim();if(!v)return null;
+ if(/^https?:\/\//i.test(v))return v;
+ if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/\S*)?$/.test(v)&&!v.includes(" "))return "https://"+v;
+ var E=[["ddg","https://html.duckduckgo.com/html/?q="],["google","https://www.google.com/search?q="],["bing","https://www.bing.com/search?q="],["startpage","https://www.startpage.com/sp/search?query="]];
+ var eng=E.find(function(e){return e[0]===g("madify_engine","ddg")})||E[0];
+ return eng[1]+encodeURIComponent(v);
+}
+var THEMES=[
+ {bg:"#14161c"},{bg:"#000000"},{bg:"#1a1d21"},{bg:"#1a1210"},{bg:"#101b14"},{bg:"#0e1620"},
+ {bg:"#170f1c"},{bg:"#1c1014"},{bg:"#171310"},{bg:"#f4f2ee"},{bg:"#f7f7f7"},{bg:"#eef4ef"}];
+var light=g("madify_theme",0)>=9;
+if(light)document.documentElement.classList.add("light");
+var lang=g("madify_lang","en");
+var GREET={en:["Good morning","Good afternoon","Good evening"],id:["Selamat pagi","Selamat siang","Selamat malam"],es:["Buenos días","Buenas tardes","Buenas noches"],zh:["早上好","下午好","晚上好"],ar:["صباح الخير","مساء الخير","مساء الخير"],vi:["Chào buổi sáng","Chào buổi chiều","Chào buổi tối"]};
+var HINT={en:"Search from the bar above",id:"Cari dari bilah di atas",es:"Busca desde la barra superior",zh:"在上方地址栏搜索",ar:"ابحث من الشريط أعلاه",vi:"Tìm kiếm từ thanh phía trên"};
+var TILES=[["DuckDuckGo","\uD83D\uDD0E","https://duckduckgo.com"],["Wikipedia","\uD83D\uDCDA","https://wikipedia.org"],
+ ["GitHub","\uD83D\uDCBB","https://github.com"],["YouTube","\u25B6\uFE0F","https://youtube.com"],
+ ["Hacker News","\uD83D\uDDE1\uFE0F","https://news.ycombinator.com"],["Gmail","\u2709\uFE0F","https://mail.google.com"]];
+var tl=document.getElementById("tiles");
+TILES.forEach(function(t){var d=document.createElement("div");d.className="tile";
+ d.innerHTML='<div class="t-ic">'+t[1]+'</div><div class="t-nm">'+t[0]+'</div>';
+ d.addEventListener("click",function(){cmd("navigate",t[2]);});tl.appendChild(d);});
+/* clock + greeting */
+var clockEl=document.getElementById("clock"),greetEl=document.getElementById("greet"),hintEl=document.getElementById("hint");
+hintEl.textContent=HINT[lang]||HINT.en;
+function tickClock(){var d=new Date(),m=d.getMinutes();
+ clockEl.textContent=d.getHours()+":"+(m<10?"0":"")+m;
+ var h=d.getHours(),arr=GREET[lang]||GREET.en;
+ greetEl.textContent=h<12?arr[0]:h<18?arr[1]:arr[2];}
+tickClock();setInterval(tickClock,15000);
+/* battery meter (fire-meter homage: crater lava follows battery) */
+var lavaLevel=0.6;
+function updBatt(){var el=document.getElementById("batt");
+ el.textContent=lavaLevel!==null?"\uD83D\uDD25 "+Math.round(lavaLevel*100)+"%":"";}
+if(navigator.getBattery){navigator.getBattery().then(function(b){lavaLevel=b.level;updBatt();b.addEventListener("levelchange",function(){lavaLevel=b.level;updBatt();});});}
+else{updBatt();}
+/* ======== Living Crater: volcano whose lava follows battery + time of day ======== */
+var cv=document.getElementById("crater"),cx=cv.getContext("2d");
+function themeBg(){var i=g("madify_theme",0);var t=THEMES[Math.max(0,Math.min(11,i))].bg;return t;}
+function skyColors(){var h=new Date().getHours();
+ if(light){ if(h>=5&&h<8)return["#f8e0d0","#f4c48a","#e8a768"];
+  if(h>=8&&h<17)return["#e4eefc","#c2d6f2","#9dbce2"];
+  if(h>=17&&h<20)return["#f6d8c4","#eaa890","#d08c78"];
+  return["#e8e8f2","#ccd2e4","#b0b8d8"]; }
+ if(h>=5&&h<8)return["#2a1a2e","#c2552a","#e8944a"];
+ if(h>=8&&h<17)return["#16233a","#3a5a8c","#7fa8d0"];
+ if(h>=17&&h<20)return["#221430","#8c3a52","#e08a5a"];
+ return["#05070f","#1b1f3a","#3a2f5a"];}
+var embers=[];
+function mkEmber(w,h){return{x:w/2+(Math.random()-0.5)*w*0.24,y:h*0.66,vx:(Math.random()-0.5)*0.5,vy:-(0.6+Math.random()*1.4),r:1+Math.random()*2.4,a:0.5+Math.random()*0.5};}
+function draw(){
+ var w=cv.width=cv.clientWidth*Math.max(1,window.devicePixelRatio||1),h=cv.height=cv.clientHeight*Math.max(1,window.devicePixelRatio||1);
+ var W=cv.clientWidth,H=cv.clientHeight;
+ var sky=skyColors();
+ var grad=cx.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,sky[0]);grad.addColorStop(0.62,sky[1]);grad.addColorStop(1,sky[2]);
+ cx.fillStyle=grad;cx.fillRect(0,0,W,H);
+ // stars at night
+ var hr=new Date().getHours();
+ if(hr>=20||hr<5){for(var i=0;i<70;i++){var sx=(i*73)%W,sy=(i*41)%(H*0.45);
+   cx.fillStyle="rgba(255,255,255,"+(0.25+0.5*Math.abs(Math.sin(i+Date.now()/900)))+")";
+   cx.fillRect(sx,sy,1.6,1.6);}}
+ // lava glow behind crater — intensity follows battery level
+ var glow=cx.createRadialGradient(W/2,H*0.66,4,W/2,H*0.66,W*0.55);
+ var lv=lavaLevel===null?0.6:lavaLevel;
+ glow.addColorStop(0,"rgba(255,110,40,"+(0.55*lv+0.15)+")");
+ glow.addColorStop(0.4,"rgba(224,42,85,"+(0.25*lv)+")");
+ glow.addColorStop(1,"rgba(0,0,0,0)");
+ cx.fillStyle=glow;cx.fillRect(0,0,W,H);
+ // volcano silhouette
+ cx.fillStyle="rgba(0,0,0,0.78)";
+ cx.beginPath();cx.moveTo(W*0.5-0.34*W,H);cx.quadraticCurveTo(W*0.42,H*0.62,W*0.5,H*0.56);
+ cx.quadraticCurveTo(W*0.58,H*0.62,W*0.5+0.34*W,H);cx.closePath();cx.fill();
+ // crater mouth
+ cx.fillStyle="rgba(0,0,0,0.92)";cx.beginPath();cx.ellipse(W/2,H*0.57,W*0.115,H*0.028,0,0,7);cx.fill();
+ // lava pool
+ var pool=cx.createRadialGradient(W/2,H*0.565,1,W/2,H*0.565,W*0.1);
+ pool.addColorStop(0,"rgba(255,214,120,0.95)");pool.addColorStop(0.5,"rgba(255,122,47,0.9)");pool.addColorStop(1,"rgba(224,42,85,0.55)");
+ cx.fillStyle=pool;cx.beginPath();cx.ellipse(W/2,H*0.565,W*0.09,H*0.02,0,0,7);cx.fill();
+ // embers
+ if(embers.length<26)embers.push(mkEmber(W,H));
+ cx.save();for(var j=0;j<embers.length;j++){var e=embers[j];
+  e.x+=e.vx+Math.sin(Date.now()/700+j)*0.4;e.y+=e.vy;e.a-=0.006;
+  if(e.y<H*0.2||e.a<=0){embers[j]=mkEmber(W,H);continue;}
+  cx.globalAlpha=Math.max(0,e.a);cx.fillStyle=j%3===0?"#ffd664":"#ff7a2f";
+  cx.beginPath();cx.arc(e.x,e.y,e.r*(window.devicePixelRatio||1),0,7);cx.fill();}
+ cx.restore();
+ requestAnimationFrame(draw);
+}
+draw();
+/* theme sync: home page also paints crater sky on top of theme bg */
+window.Madify={setUrl:function(){},setLoading:function(){},setCanBack:function(){}};
+</script>
+</body>
+</html>
