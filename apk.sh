@@ -48,14 +48,15 @@ rm -rf "$OUT"; mkdir -p "$OUT"
 # ---------------------------------------------------------------- 1. rust ---
 case "$ABI" in
   arm64)     ABIS="aarch64-linux-android"; JNIS="arm64-v8a" ;;
-  universal) ABIS="aarch64-linux-android armv7a-linux-androideabi x86_64-linux-android"; JNIS="arm64-v8a armeabi-v7a x86_64" ;;
+  armv7)     ABIS="armv7-linux-androideabi"; JNIS="armeabi-v7a" ;;
+  universal) ABIS="aarch64-linux-android armv7-linux-androideabi x86_64-linux-android"; JNIS="arm64-v8a armeabi-v7a x86_64" ;;
   *) echo "unknown ABI set: $ABI" >&2; exit 1 ;;
 esac
 
 for TGT in $ABIS; do
   case "$TGT" in
     aarch64-linux-android)      LNK="$TC/aarch64-linux-android${API}-clang" ;;
-    armv7a-linux-androideabi)   LNK="$TC/armv7a-linux-androideabi${API}-clang" ;;
+    armv7-linux-androideabi)   LNK="$TC/armv7a-linux-androideabi${API}-clang" ;;
     x86_64-linux-android)       LNK="$TC/x86_64-linux-android${API}-clang" ;;
   esac
   echo ">> cargo build --release --target $TGT"
@@ -85,7 +86,7 @@ echo ">> aapt2 package"
 for TGT in $ABIS; do
   case "$TGT" in
     aarch64-linux-android)    J="arm64-v8a" ;;
-    armv7a-linux-androideabi) J="armeabi-v7a" ;;
+    armv7-linux-androideabi)  J="armeabi-v7a" ;;
     x86_64-linux-android)     J="x86_64" ;;
   esac
   mkdir -p "$OUT/lib/$J"
@@ -111,6 +112,10 @@ FINAL="$OUT/${APP_NAME}-v${VERSION_NAME}-${ABI}.apk"
 "$BT_DIR/apksigner" sign --ks "$KS" --ks-pass pass:madify-signing --key-pass pass:madify-signing \
   --out "$FINAL" "$OUT/aligned.apk"
 "$BT_DIR/apksigner" verify "$FINAL" >/dev/null
+
+# Persist the APK: out/ is scratch, dist/ keeps every built variant.
+mkdir -p dist
+cp "$FINAL" dist/
 
 echo "=============================================================="
 ls -la "$FINAL"

@@ -10,24 +10,34 @@
 html,body{height:100%;background:var(--bg);color:var(--text);overflow:hidden}
 body{display:flex;flex-direction:column}
 #bar{display:flex;align-items:center;gap:8px;padding:10px 12px 12px;background:var(--bg)}
-.ibtn{background:none;border:none;color:var(--muted);font-size:19px;width:34px;height:34px;flex:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ibtn{background:none;border:none;color:var(--muted);width:34px;height:34px;flex:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .ibtn:active{background:var(--panel2)}
+.ibtn svg{width:19px;height:19px;display:block}
 #pill{flex:1;display:flex;align-items:center;gap:8px;background:var(--panel);border:1.5px solid var(--border);border-radius:22px;padding:7px 14px;min-width:0;transition:border-color .2s}
 #pill.loading{border-color:var(--accent2)}
 #omni{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14.5px;min-width:0}
 #omni::placeholder{color:var(--muted)}
-#lock{font-size:12px;color:var(--muted);flex:none}
-#emberBadge{flex:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px}
+#lock{color:var(--muted);flex:none;display:flex;align-items:center}
+#lock svg{width:14px;height:14px}
+#emberBadge{flex:none;display:none;align-items:center;gap:4px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:3px 8px}
+#emberBadge.on{display:flex}
+#emberBadge svg{width:11px;height:11px}
 .overlay{flex:1;background:var(--panel);border-top:1px solid var(--border);padding:14px;overflow-y:auto;display:none}
 .overlay.open{display:block}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 2px 4px}
+.brand img{width:36px;height:36px;border-radius:9px;flex:none}
+.brand .bn{font-size:17px;font-weight:700;letter-spacing:.2px;line-height:1.15}
+.brand .bv{font-size:10.5px;color:var(--muted)}
 .sec{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
 .row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;cursor:pointer;font-size:14.5px}
 .row:active{background:var(--panel2)}
-.row .ic{width:26px;text-align:center;font-size:17px;flex:none}
+.row .ic{width:26px;height:20px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted)}
+.row .ic svg{width:17px;height:17px}
 .tabrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14px;color:var(--muted)}
 .tabrow:active,.tabrow.cur{background:var(--panel2);color:var(--text)}
 .tabrow .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tabrow .cl{color:var(--muted);padding:4px 8px}
+.tabrow .cl{color:var(--muted);padding:4px;display:flex;align-items:center}
+.tabrow .cl svg{width:13px;height:13px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .sw{border-radius:12px;padding:10px 6px;text-align:center;font-size:10px;cursor:pointer;border:2px solid transparent;color:#fff}
 .sw.sel{border-color:#fff}
@@ -38,41 +48,44 @@ select{width:100%;background:var(--panel2);color:var(--text);border:1px solid va
 .switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
 .switch.on::after{left:23px}
 .help{background:var(--panel2);border-radius:12px;padding:12px;font-size:12.5px;color:var(--muted);line-height:1.55}
-.btn{display:block;width:100%;background:var(--panel2);color:var(--accent);border:none;border-radius:12px;padding:12px;font-size:14.5px;font-weight:600;cursor:pointer;margin-top:10px}
+.btn{display:flex;width:100%;background:var(--panel2);color:var(--accent);border:none;border-radius:12px;padding:12px;font-size:14.5px;font-weight:600;cursor:pointer;margin-top:10px;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:16px;height:16px;flex:none}
 .about{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
 .about b{color:var(--text)}
 </style>
 </head>
 <body>
 <div id="bar">
-  <button class="ibtn" id="backBtn" style="display:none">&#8592;</button>
+  <button class="ibtn" id="backBtn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
   <div id="pill">
     <span id="emberBadge" hidden></span>
     <input id="omni" autocomplete="off" spellcheck="false" list="sug" placeholder="Search or type a URL">
     <datalist id="sug"></datalist>
-    <span id="lock">&#128274;</span>
+    <span id="lock"></span>
   </div>
-  <button class="ibtn" id="reloadBtn">&#10227;</button>
-  <button class="ibtn" id="menuBtn">&#8942;</button>
+  <button class="ibtn" id="reloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+  <button class="ibtn" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
 </div>
 
 <div class="overlay" id="drawer">
+  <div class="brand"><img src="data:image/png;base64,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" alt="Madify"><div><div class="bn">Madify</div><div class="bv">pure-Rust browser</div></div></div>
   <div class="sec" id="t-tabs">Tabs</div>
   <div id="tablist"></div>
-  <button class="btn" id="newTabBtn">&#43; <span id="t-newtab">New tab</span></button>
+  <button class="btn" id="newTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span id="t-newtab">New tab</span></button>
   <div class="sec" id="t-actions">Actions</div>
-  <div class="row" id="emberRow"><span class="ic">&#128293;</span><span id="t-ember">Ember tab (burns in...)</span></div>
+  <div class="row" id="emberRow"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><span id="t-ember">Ember tab (burns in...)</span></div>
   <div class="row" id="emberOpts" hidden>
     <span style="flex:1"></span>
     <button class="ibtn" data-min="5">5m</button><button class="ibtn" data-min="15">15m</button>
     <button class="ibtn" data-min="30">30m</button><button class="ibtn" data-min="60">60m</button>
   </div>
-  <div class="row" id="translateRow"><span class="ic">&#127760;</span><span id="t-translate">Translate page</span></div>
-  <div class="row" id="downloadsRow"><span class="ic">&#8681;</span><span id="t-downloads">Downloads</span></div>
-  <div class="row" id="settingsRow"><span class="ic">&#9881;</span><span id="t-settings">Settings</span></div>
+  <div class="row" id="translateRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9z"/></svg></span><span id="t-translate">Translate page</span></div>
+  <div class="row" id="downloadsRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span id="t-downloads">Downloads</span></div>
+  <div class="row" id="settingsRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><span id="t-settings">Settings</span></div>
 </div>
 
 <div class="overlay" id="settings">
+  <div class="brand"><img src="data:image/png;base64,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" alt="Madify"><div><div class="bn">Madify</div><div class="bv">v2.0.0 for Android</div></div></div>
   <div class="sec" id="t-themes">Themes</div>
   <div class="grid" id="themeGrid"></div>
   <div class="sec" id="t-language">Language</div>
@@ -83,12 +96,22 @@ select{width:100%;background:var(--panel2);color:var(--text);border:1px solid va
   <div class="toggle"><span id="t-desktop">Desktop site</span><div class="switch" id="uaSwitch"></div></div>
   <div class="sec">Private DNS (encrypted DNS)</div>
   <div class="help" id="t-pdnshelp">Android routes DNS for every app. Open <b>Settings &#8594; Network &#8594; Private DNS</b> and enter <b>dns.google</b>, <b>one.one.one.one</b> or <b>dns.adguard-dns.com</b> to encrypt DNS for Madify and everything else.</div>
-  <button class="btn" id="clearBtn" style="color:var(--accent)">&#128293; <span id="t-cleardata">Burn cookies and data</span></button>
+  <button class="btn" id="clearBtn" style="color:var(--accent)"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="t-cleardata">Burn cookies and data</span></button>
   <div class="about"><b>Madify for Android 2.0.0</b><br>A pure-Rust browser core — no Kotlin, no Gradle, APK under 2 MB.<br>Port of <b>Madify</b> by madriztra. System WebView (Chromium) renders pages.</div>
 </div>
 
 <script>
 "use strict";
+/* ============================== icons (SVG, no emojis) ============================== */
+var SV={
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ unlock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.53-1.87"/></svg>',
+ refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+ hamb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
+ close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+ flame:'<svg viewBox="0 0 24 24" fill="#ff7a2f" stroke="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
+};
 /* ============================== themes ============================== */
 var THEMES=[
  {n:"Midnight", bg:"#14161c",panel:"#1b1e26",panel2:"#22262f",text:"#e8eaf0",muted:"#8b92a3",accent:"#e02a55",accent2:"#ff7a2f",border:"#2b303c"},
@@ -134,7 +157,6 @@ function applyTheme(i){i=Math.max(0,Math.min(11,i|0));s("madify_theme",i);var t=
  r.setProperty("--muted",t.muted);r.setProperty("--accent",t.accent);r.setProperty("--accent2",t.accent2);r.setProperty("--border",t.border);
  var hex=t.bg.replace("#","");cmd("theme",hex);}
 function applyLang(){T=I18N[lang]||I18N.en;document.documentElement.lang=lang;document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
- var m={t:"tabsec",tabs:T.tabs}; /* placeholders below */
  setText("t-newtab",T.newtab);setText("t-ember",T.ember);setText("t-translate",T.translate);setText("t-downloads",T.downloads);
  setText("t-settings",T.settings);setText("t-themes",T.themes);setText("t-language",T.language);setText("t-engine",T.engine);
  setText("t-misc",T.misc);setText("t-desktop",T.desktop);setText("t-pdnshelp",T.pdnsHelp);setText("t-cleardata",T.cleardata);
@@ -143,9 +165,10 @@ function setText(id,html){var e=document.getElementById(id);if(e)e.innerHTML=htm
 /* ============================== chrome API (from Rust) ============================== */
 window.Madify={
  setUrl:function(u){curUrl=u||"";var home=!u||u==="about:blank"||u.indexOf("home.madify.app")>=0;
-   omni.value=home?"":u;lockEl.textContent=home?"":"\uD83D\uDD13";updTabs();
+   omni.value=home?"":u;
+   lockEl.innerHTML=home?"":(u.indexOf("https://")===0?SV.lock:SV.unlock);updTabs();
    if(u&&!home)pushHist(u);},
- setLoading:function(b){pill.classList.toggle("loading",!!b);reloadBtn.innerHTML=b?"\u2715":"\u27F3";},
+ setLoading:function(b){pill.classList.toggle("loading",!!b);reloadBtn.innerHTML=b?SV.stop:SV.refresh;},
  setCanBack:function(b){backBtn.style.display=b?"flex":"none";}
 };
 /* ============================== bar ============================== */
@@ -163,7 +186,7 @@ backBtn.addEventListener("click",function(){cmd("back");});
 var drawer=document.getElementById("drawer"),settings=document.getElementById("settings"),overlay="bar";
 function showOverlay(which){
  overlay=which;drawer.classList.toggle("open",which==="menu");settings.classList.toggle("open",which==="settings");
- menuBtn.innerHTML=which==="bar"?"\u2630":"\u2715";
+ menuBtn.innerHTML=which==="bar"?SV.hamb:SV.close;
  cmd("height",which==="settings"?"settings":which==="menu"?"menu":"bar");
  if(which==="menu")renderTabs();
 }
@@ -174,7 +197,7 @@ function renderTabs(){var tabs=g("madify_tabs",[]);if(!tabs.length)tabs=[{u:curU
  var tl=document.getElementById("tablist");tl.innerHTML="";
  tabs.forEach(function(t,i){var d=document.createElement("div");d.className="tabrow"+(i===0?" cur":"");
  var tx=document.createElement("span");tx.className="tx";var host=t.u?t.u.replace(/^https?:\/\//,"").split("/")[0]:T.home;
- tx.textContent=host||T.home;var cl=document.createElement("span");cl.className="cl";cl.innerHTML="&#10005;";
+ tx.textContent=host||T.home;var cl=document.createElement("span");cl.className="cl";cl.innerHTML=SV.close;
  cl.addEventListener("click",function(ev){ev.stopPropagation();tabs.splice(i,1);if(!tabs.length)tabs=[{u:""}];s("madify_tabs",tabs);renderTabs();});
  d.appendChild(tx);d.appendChild(cl);d.addEventListener("click",function(){showOverlay("bar");cmd("navigate",t.u||"https://home.madify.app/");});
  tl.appendChild(d);});}
@@ -184,10 +207,10 @@ var emberUntil=0,emberTimer=null;
 document.getElementById("emberRow").addEventListener("click",function(){var o=document.getElementById("emberOpts");o.hidden=!o.hidden;});
 document.getElementById("emberOpts").addEventListener("click",function(ev){var b=ev.target;if(!b.dataset.min)return;
  emberUntil=Date.now()+parseInt(b.dataset.min,10)*60000;showOverlay("bar");startEmber();});
-function startEmber(){if(emberTimer)clearInterval(emberTimer);var badge=document.getElementById("emberBadge");badge.hidden=false;
+function startEmber(){if(emberTimer)clearInterval(emberTimer);var badge=document.getElementById("emberBadge");badge.hidden=false;badge.classList.add("on");
  emberTimer=setInterval(function(){var left=emberUntil-Date.now();
- if(left<=0){clearInterval(emberTimer);emberTimer=null;badge.hidden=true;cmd("ember_close");return;}
- var m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);badge.textContent="\uD83D\uDD25 "+m+":"+(sec<10?"0":"")+sec;},1000);}
+ if(left<=0){clearInterval(emberTimer);emberTimer=null;badge.hidden=true;badge.classList.remove("on");cmd("ember_close");return;}
+ var m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);badge.innerHTML=SV.flame+'<span>'+m+":"+(sec<10?"0":"")+sec+'</span>';},1000);}
 /* ============================== actions ============================== */
 document.getElementById("translateRow").addEventListener("click",function(){showOverlay("bar");cmd("translate",lang==="zh"?"zh-CN":lang);});
 document.getElementById("downloadsRow").addEventListener("click",function(){showOverlay("bar");cmd("downloads");});
